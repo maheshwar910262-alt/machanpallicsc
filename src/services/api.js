@@ -1,6 +1,5 @@
-
-export const API_BASE_URL =
-  "https://kmr-csc-backend-1.onrender.com/api";
+﻿export const API_BASE_URL =
+  "https://kmr-csc-backend-12.onrender.com/api";
 
 async function getData(endpoint) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`);
@@ -39,6 +38,7 @@ export function getSiteInformation() {
 export function getBloodDonationPlaces() {
   return getData("/blood-donation-places/");
 }
+
 export function getDemoClasses() {
   return getData("/demo-classes/");
 }
