@@ -1,285 +1,588 @@
 
+/* =====================================
+   KMR CSC PAN & AADHAAR SERVICES
+===================================== */
+
 .pan-page {
-  color: #172033;
-  background: #f8fafc;
+  width: 100%;
   min-height: 100vh;
+  padding: 25px 16px;
+  background: #f5f7fb;
+  color: #263445;
+  font-family: "Noto Sans Telugu", "Nirmala UI", Arial, sans-serif;
+  line-height: 1.7;
 }
+
+.pan-page * {
+  box-sizing: border-box;
+}
+
+.pan-page a {
+  text-decoration: none;
+}
+
+.pan-section,
+.pan-hero,
+.pan-contact {
+  width: 100%;
+  max-width: 1150px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* HERO */
 
 .pan-hero {
-  padding: 65px 6%;
+  padding: 32px 22px;
+  margin-bottom: 28px;
   text-align: center;
-  background: linear-gradient(135deg, #eaf3ff, #ffffff);
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(30, 55, 90, 0.06);
 }
 
-.pan-badge,
-.pan-label {
+.pan-badge {
   display: inline-block;
-  padding: 8px 13px;
+  padding: 7px 15px;
+  margin-bottom: 17px;
+  color: #1555a0;
+  background: #eaf3ff;
+  border: 1px solid #d4e6ff;
   border-radius: 30px;
-  background: #dbeafe;
-  color: #1d4ed8;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.4px;
+}
+
+.pan-hero-image {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 18px;
+}
+
+.pan-hero-image img {
+  width: 100%;
+  height: 185px;
+  object-fit: contain;
+  border-radius: 12px;
 }
 
 .pan-hero h1 {
-  color: #123d76;
-  font-size: clamp(32px, 5vw, 46px);
-  margin: 18px 0;
-}
-
-.pan-hero p,
-.pan-heading p {
-  max-width: 760px;
-  margin: 12px auto;
-  line-height: 1.8;
-  color: #536176;
+  margin: 10px 0 12px;
+  color: #123b72;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.5;
 }
 
 .pan-telugu {
-  line-height: 1.8;
-  color: #536176;
+  max-width: 750px;
+  margin: 0 auto 20px;
+  color: #526174;
+  font-size: 16px;
+  line-height: 1.9;
 }
 
-.pan-primary-btn,
-.pan-outline-btn {
-  display: inline-block;
-  padding: 12px 17px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-}
-
-.pan-primary-btn {
-  margin-top: 12px;
-  color: white;
-  background: #1d4ed8;
-}
-
-.pan-primary-btn:hover {
-  background: #123d76;
-}
-
-.pan-outline-btn {
-  margin-top: auto;
-  color: #1d4ed8;
-  border: 1px solid #93c5fd;
-  background: #eff6ff;
-}
+/* COMMON SECTION */
 
 .pan-section {
-  padding: 55px 6%;
+  margin-bottom: 27px;
 }
 
 .pan-heading {
-  max-width: 760px;
+  margin-bottom: 22px;
   text-align: center;
-  margin: 0 auto 35px;
 }
 
 .pan-heading > span {
-  color: #1d4ed8;
+  color: #1769aa;
   font-size: 12px;
-  font-weight: 700;
-}
-
-.pan-heading h2,
-.pan-contact h2 {
-  color: #123d76;
-  font-size: clamp(25px, 3vw, 34px);
-}
-
-.pan-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.pan-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 25px;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 5px 20px #0f172a08;
-}
-
-.pan-number {
-  color: #1d4ed8;
-  font-size: 13px;
   font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.pan-card h2 {
-  color: #123d76;
-  font-size: 22px;
-  margin-bottom: 5px;
+.pan-heading h2 {
+  margin: 8px 0;
+  color: #123b72;
+  font-size: clamp(21px, 3vw, 28px);
 }
 
-.pan-card h3 {
-  font-size: 16px;
-  margin-top: 20px;
+.pan-heading p {
+  color: #64748b;
+  font-size: 14px;
 }
+
+/* NOTE BOX */
+
+.pan-note {
+  padding: 22px;
+  margin-bottom: 18px;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-left: 5px solid #2476c7;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(30, 55, 90, 0.04);
+}
+
+.pan-note h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: #123b72;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.pan-note h3 {
+  margin: 0 0 10px;
+  color: #123b72;
+  font-size: 17px;
+}
+
+.pan-note p {
+  margin: 10px 0;
+  color: #526174;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* DOCUMENT LIST */
 
 .pan-documents {
-  padding-left: 0;
+  padding: 0;
+  margin: 12px 0 16px;
   list-style: none;
-  width: 100%;
-  flex: 1;
 }
 
 .pan-documents li {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  margin-bottom: 13px;
+  padding: 7px 0;
+  color: #475569;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.8;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.pan-documents li:last-child {
+  border-bottom: none;
 }
 
 .pan-documents li span {
-  color: #15803d;
+  flex-shrink: 0;
+  color: #168b50;
   font-weight: 800;
 }
 
-.pan-note {
-  margin-top: 28px;
+/* SERVICE GRID */
+
+.pan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   padding: 22px;
-  border-left: 4px solid #2563eb;
-  border-radius: 8px;
-  background: #eff6ff;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(30, 55, 90, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pan-note h3 {
-  margin-top: 0;
-  color: #123d76;
+.pan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(30, 55, 90, 0.09);
 }
 
-.pan-note p {
-  line-height: 1.8;
-  color: #475569;
-}
-
-.gazette-section {
-  padding-top: 0;
-}
-
-.gazette-card {
+.pan-service-icon {
   display: flex;
   align-items: center;
-  gap: 22px;
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 28px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 13px;
+  color: #fff;
+  background: #155eaa;
+  border-radius: 13px;
 }
 
-.gazette-icon {
-  font-size: 45px;
+.pan-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: #9aa9bc;
+  font-size: 14px;
+  font-weight: 800;
 }
 
-.gazette-content h2 {
-  color: #123d76;
+.pan-card h2 {
+  margin: 0 0 5px;
+  color: #123b72;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
-.gazette-content p {
-  line-height: 1.8;
-  color: #536176;
+.pan-subtitle {
+  margin: 0 0 13px;
+  color: #8390a2;
+  font-size: 12px;
+  font-weight: 600;
 }
+
+.pan-card h3 {
+  padding-top: 12px;
+  margin: 8px 0;
+  color: #334155;
+  font-size: 15px;
+  border-top: 1px solid #edf0f5;
+}
+
+.pan-card .pan-documents {
+  flex: 1;
+  margin-bottom: 15px;
+}
+
+/* BUTTONS */
+
+.pan-primary-btn,
+.pan-whatsapp-btn,
+.pan-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 45px;
+  padding: 11px 17px;
+  margin: 8px 5px 0 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pan-primary-btn {
+  color: #fff;
+  background: #155eaa;
+}
+
+.pan-primary-btn:hover {
+  color: #fff;
+  background: #104a88;
+}
+
+.pan-whatsapp-btn {
+  color: #fff;
+  background: #168b50;
+}
+
+.pan-whatsapp-btn:hover {
+  color: #fff;
+  background: #107440;
+}
+
+.pan-email-btn {
+  color: #fff;
+  background: #475569;
+}
+
+.pan-email-btn:hover {
+  color: #fff;
+  background: #334155;
+}
+
+/* CARD BUTTON */
+
+.pan-card .pan-whatsapp-btn {
+  width: 100%;
+  margin: auto 0 0;
+}
+
+/* DELIVERY */
+
+.pan-delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 17px 0;
+}
+
+.pan-delivery-grid > div {
+  padding: 17px;
+  background: #f1f7ff;
+  border: 1px solid #dceaff;
+  border-radius: 10px;
+}
+
+.pan-delivery-grid h3 {
+  margin: 0 0 7px;
+  color: #16477c;
+  font-size: 16px;
+}
+
+.pan-delivery-grid p {
+  margin: 0;
+  color: #1769aa;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* AADHAAR NOTE */
+
+.pan-aadhaar-note {
+  border-left-color: #168b50;
+  background: #f8fffb;
+}
+
+.pan-small-warning {
+  padding: 12px;
+  color: #79530b !important;
+  background: #fff5d9;
+  border-radius: 8px;
+  font-size: 13px !important;
+}
+
+/* CONTACT */
 
 .pan-contact {
-  padding: 55px 6%;
+  padding: 28px;
+  margin-bottom: 28px;
   text-align: center;
-  background: #eff6ff;
+  background: #edf5ff;
+  border: 1px solid #d9e9ff;
+  border-radius: 18px;
+}
+
+.pan-contact > h2 {
+  margin: 5px 0 12px;
+  color: #123b72;
+  font-size: clamp(21px, 3vw, 27px);
+}
+
+.pan-contact > p {
+  max-width: 750px;
+  margin: 0 auto 20px;
+  color: #526174;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.pan-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 480px);
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  text-align: left;
 }
 
 .pan-contact-card {
-  max-width: 500px;
-  margin: 28px auto;
-  padding: 28px;
-  border-radius: 16px;
-  border: 1px solid #dbeafe;
-  background: white;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(30, 55, 90, 0.05);
 }
 
 .pan-contact-icon {
-  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  background: #eaf3ff;
+  border-radius: 12px;
+  font-size: 24px;
 }
 
 .pan-contact-card h3 {
-  color: #123d76;
-  font-size: 22px;
+  margin: 8px 0 12px;
+  color: #123b72;
+  font-size: 19px;
 }
 
 .pan-contact-card p {
+  margin: 9px 0;
+  color: #526174;
+  font-size: 14px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .pan-contact-number {
-  font-size: 18px;
+  color: #155eaa !important;
+  font-size: 17px !important;
+  font-weight: 800;
 }
 
 .pan-village-notice {
-  max-width: 700px;
-  margin: 20px auto;
-  line-height: 1.8;
-  color: #475569;
+  padding: 14px;
+  margin-top: 20px !important;
+  color: #155eaa !important;
+  background: #fff;
+  border-radius: 9px;
 }
 
-.pan-back {
-  padding: 25px;
-  text-align: center;
+/* SAFETY */
+
+.pan-safety-note {
+  background: #fff9e9;
+  border-left-color: #e6a21a;
 }
 
-.pan-back a {
-  color: #1d4ed8;
-  font-weight: 700;
+.pan-safety-note h2 {
+  color: #8a5700;
 }
+
+/* DISCLAIMER */
 
 .pan-disclaimer {
-  padding: 20px 6%;
-  margin: 0;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.8;
+  max-width: 1150px;
+  padding: 17px 20px;
+  margin: 20px auto 0;
   color: #64748b;
-  background: white;
+  background: #e9edf3;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: center;
 }
+
+/* TABLET */
 
 @media (max-width: 900px) {
   .pan-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pan-page {
+    padding: 20px 13px;
   }
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
+  .pan-page {
+    padding: 13px 10px;
+  }
+
   .pan-hero {
-    padding: 42px 5%;
+    padding: 21px 14px;
+    margin-bottom: 20px;
+    border-radius: 13px;
   }
 
-  .pan-section,
-  .pan-contact {
-    padding: 38px 5%;
+  .pan-hero-image {
+    max-width: 240px;
   }
 
-  .pan-grid {
+  .pan-hero-image img {
+    height: 145px;
+  }
+
+  .pan-hero h1 {
+    font-size: 25px;
+  }
+
+  .pan-telugu {
+    font-size: 14px;
+  }
+
+  .pan-badge {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .pan-grid,
+  .pan-delivery-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .pan-card {
-    padding: 22px;
+    padding: 18px;
   }
 
-  .gazette-card {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 22px;
+  .pan-card h2 {
+    font-size: 17px;
+  }
+
+  .pan-note {
+    padding: 16px;
+  }
+
+  .pan-note h2 {
+    font-size: 18px;
+  }
+
+  .pan-note p,
+  .pan-documents li {
+    font-size: 13px;
+  }
+
+  .pan-contact {
+    padding: 20px 13px;
+  }
+
+  .pan-contact > h2 {
+    font-size: 21px;
+  }
+
+  .pan-contact-card {
+    padding: 18px;
+  }
+
+  .pan-primary-btn,
+  .pan-whatsapp-btn,
+  .pan-email-btn {
+    width: 100%;
+    min-height: 46px;
+    margin: 8px 0 0;
+  }
+
+  .pan-disclaimer {
+    padding: 14px;
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .pan-page {
+    padding: 9px 7px;
+  }
+
+  .pan-hero h1 {
+    font-size: 22px;
+  }
+
+  .pan-card,
+  .pan-note,
+  .pan-contact-card {
+    padding: 14px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .pan-page *,
+  .pan-page *::before,
+  .pan-page *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

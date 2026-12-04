@@ -425,3 +425,260 @@
     animation: none;
   }
 }
+
+.demo-online-badge {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 20px;
+  background: #e0f7eb;
+  color: #13733d;
+  border-radius: 10px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.demo-side-image-link > a {
+  display: block;
+  padding: 17px;
+  text-align: center;
+  color: white;
+  background: #123c70;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 0 0 12px 12px;
+}
+
+.demo-course-intro,
+.dynamic-demo-section {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.demo-course-intro h2,
+.dynamic-demo-section h2 {
+  color: #123c70;
+}
+
+.demo-course-intro p,
+.dynamic-demo-intro {
+  color: #52647a;
+  line-height: 1.8;
+}
+
+.demo-course-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.demo-course-list span {
+  padding: 10px 16px;
+  border: 1px solid #d9e7f5;
+  border-radius: 25px;
+  background: #f2f7ff;
+  color: #164b83;
+  font-weight: 600;
+}
+
+.dynamic-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+  text-align: left;
+}
+
+.dynamic-demo-card {
+  background: white;
+  border: 1px solid #e0eaf5;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.dynamic-demo-banner {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.dynamic-demo-content {
+  padding: 22px;
+}
+
+.dynamic-demo-content h3 {
+  color: #123c70;
+  font-size: 23px;
+  margin: 14px 0 8px;
+}
+
+.dynamic-demo-content h4 {
+  color: #52647a;
+  margin: 0 0 14px;
+}
+
+.dynamic-demo-category {
+  background: #e0f7eb;
+  color: #13733d;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dynamic-demo-description,
+.dynamic-demo-details,
+.dynamic-demo-telugu {
+  color: #52647a;
+  line-height: 1.8;
+}
+
+.dynamic-demo-telugu {
+  background: #f2f7ff;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 15px;
+}
+
+.demo-message {
+  text-align: center;
+  padding: 30px 15px;
+  color: #52647a;
+  line-height: 1.8;
+}
+
+.demo-error {
+  color: #b42318;
+}
+
+.demo-join-button,
+.demo-contact-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #0756a5;
+  color: white !important;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.demo-join-button:hover,
+.demo-contact-button:hover {
+  background: #06447f;
+}
+
+@media (max-width: 600px) {
+  .dynamic-demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-demo-content {
+    padding: 17px;
+  }
+
+  .dynamic-demo-banner {
+    height: 165px;
+  }
+}
+
+/* KMR CSC Academy Professional Hero Banner */
+
+.demo-banner-placeholder {
+  width: 100%;
+  min-height: 350px;
+  padding: 35px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #123c70, #0877c9);
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(18, 60, 112, 0.15);
+}
+
+.demo-banner-content {
+  max-width: 480px;
+}
+
+.demo-banner-content span {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  color: white;
+  font-weight: 700;
+}
+
+.demo-banner-content h2,
+.demo-banner-content h3 {
+  color: white;
+  margin: 18px 0;
+}
+
+.demo-banner-content h2 {
+  font-size: 28px;
+}
+
+.demo-banner-content h3 {
+  font-size: 23px;
+}
+
+.demo-banner-content p {
+  color: white;
+  line-height: 1.8;
+}
+
+.demo-banner-content a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  background: white;
+  color: #123c70;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Demo Card Text Improvement */
+
+.dynamic-demo-content {
+  padding: 24px;
+}
+
+.dynamic-demo-content h3 {
+  font-size: 25px;
+}
+
+.dynamic-demo-content h4 {
+  font-size: 17px;
+}
+
+.dynamic-demo-description,
+.dynamic-demo-details,
+.dynamic-demo-telugu {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .demo-banner-placeholder {
+    min-height: 260px;
+    padding: 20px;
+  }
+
+  .demo-banner-content h2 {
+    font-size: 23px;
+  }
+
+  .demo-banner-content h3 {
+    font-size: 19px;
+  }
+}

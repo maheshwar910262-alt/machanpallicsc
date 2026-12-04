@@ -1,16 +1,11 @@
-
 import { Link } from "react-router-dom";
-import cscLogo from "./assets/csclogo.jpeg";
+import cscLogo from "../assets/logocsc.png";
 
 function Header() {
   return (
     <header className="header">
       <Link className="brand" to="/">
-        <img
-          src={cscLogo}
-          alt="CSC Logo"
-          className="csc-logo"
-        />
+        <img src={cscLogo} alt="KMR CSC Logo" className="csc-logo" />
 
         <div>
           <h2>KMR Village Services</h2>
@@ -20,11 +15,12 @@ function Header() {
 
       <nav>
         <Link to="/">Home</Link>
-    <Link to="/about">About</Link>
+        <Link to="/about">About</Link>
+        <Link to="/all-services">Services</Link>
         <Link to="/students">Students</Link>
-        <a href="/#services">Services</a>
+        <Link to="/blogs">Blogs</Link>
         <a href="/#updates">Updates</a>
-        <a href="/#contact">Contact</a>
+        <Link to="/contact">Contact</Link>
       </nav>
     </header>
   );

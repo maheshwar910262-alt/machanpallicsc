@@ -1,191 +1,527 @@
 
+import { useEffect, useState } from "react";
+import { getServices, getNotices, API_BASE_URL } from "../services/api";
 import { Link } from "react-router-dom";
-import { useState } from "react";
-// import ServiceCard from "../components/ServiceCard";
 
 
-const services = [
-  {
-    title: "PAN Card",
-    description: "New PAN and correction information.",
-    icon: "🪪",
-    link: "/pan",
-  },
-  {
-    title: "Aadhaar Services",
-    description: "Aadhaar information and official services.",
-    icon: "🆔",
-    link: "https://uidai.gov.in/",
-  },
-  {
-    title: "Voter ID",
-    description: "Voter registration and corrections.",
-    icon: "🗳️",
-    link: "/voter-id",
-  },
-  {
-    title: "ABHA Card",
-    description: "Digital health account information.",
-    icon: "🏥",
-    link: "/abha",
-  },
-  {
-    title: "e-Shram Card",
-    description: "Worker registration information.",
-    icon: "👷",
-    link: "https://eshram.gov.in/",
-  },
-  {
-    title: "DigiLocker",
-    description: "Digital documents and certificates.",
-    icon: "📁",
-    link: "https://www.digilocker.gov.in/",
-  },
-  {
-    title: "Student Services",
-    description: "Scholarships and education updates.",
-    icon: "🎓",
-    link: "/students",
-  },
-  {
-    title: "Tele-Law",
-    description: "Online legal assistance information.",
-    icon: "⚖️",
-    link: "https://tele-law.in/",
-  },
-];
+const REGISTRATION_LINK = "https://vinaytechhouse.com/contact-us/";
 
 function Home() {
-  const [search, setSearch] = useState("");
+  const [services, setServices] = useState([]);
+  const [notices, setNotices] = useState([]);
+  const [demoClasses, setDemoClasses] = useState([]);
 
-  const filteredServices = services.filter((service) =>
-    service.title.toLowerCase().includes(search.toLowerCase())
-  );
+  const [loading, setLoading] = useState(true);
+  const [demoLoading, setDemoLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadHomeData() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const [servicesData, noticesData] = await Promise.all([
+          getServices(),
+          getNotices(),
+        ]);
+
+        setServices(
+          Array.isArray(servicesData)
+            ? servicesData
+            : servicesData.results || servicesData.value || []
+        );
+
+        setNotices(
+          Array.isArray(noticesData)
+            ? noticesData
+            : noticesData.results || noticesData.value || []
+        );
+      } catch (err) {
+        console.error("Homepage API error:", err);
+        setError("Services load cheyyalekapoyamu. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function loadDemoClasses() {
+      try {
+        setDemoLoading(true);
+
+       const response = await fetch(
+  `${API_BASE_URL}/demo-classes/`
+);
+
+        if (!response.ok) {
+          throw new Error("Unable to load demo classes");
+        }
+
+        const data = await response.json();
+
+        setDemoClasses(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Demo Classes API error:", err);
+        setDemoClasses([]);
+      } finally {
+        setDemoLoading(false);
+      }
+    }
+
+    loadHomeData();
+    loadDemoClasses();
+  }, []);
 
   return (
-    <main>
-      <section className="hero" id="home">
-        <div className="hero-content">
-          <span className="tag">WELCOME TO MACHANPALLI</span>
+    <main className="kmr-home">
+      <style>{`
+        .kmr-home {
+          color: #172033;
+        }
 
-          <h1>Village Online Services in Machanpalli</h1>
+        .kmr-hero {
+          padding: 65px 20px;
+          background: linear-gradient(120deg, #eaf4ff, #f5f9ff);
+          text-align: center;
+        }
 
-          <p>
-            Machanpalli గ్రామ ప్రజలకు government online services,
-            PAN Card information, Aadhaar services, student
-            scholarships మరియు digital services వివరాలను
-            ఒకే చోట తెలుసుకోండి.
-          </p>
+        .kmr-hero h1 {
+          color: #123c70;
+          font-size: clamp(28px, 5vw, 44px);
+          margin: 0 0 15px;
+        }
 
-          <a className="primary-btn" href="#services">
-            Explore Services →
-          </a>
-        </div>
+        .kmr-hero p {
+          max-width: 700px;
+          margin: 0 auto 25px;
+          line-height: 1.8;
+          color: #4b5563;
+        }
 
-        <img
-          className="hero-image"
-          src="/images/village-services.jpg"
-          alt="Village digital services"
-        />
+        .kmr-btn {
+          display: inline-block;
+          background: #0756a5;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 7px;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .kmr-section {
+          max-width: 1150px;
+          margin: auto;
+          padding: 45px 20px;
+        }
+
+        .kmr-section h2 {
+          color: #123c70;
+          text-align: center;
+          margin-bottom: 25px;
+        }
+
+        .kmr-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 18px;
+        }
+
+        .kmr-card {
+          border: 1px solid #e5eaf0;
+          border-radius: 12px;
+          padding: 22px;
+          background: white;
+          box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .kmr-card h3 {
+          color: #164b83;
+          margin-top: 0;
+        }
+
+        .kmr-card p {
+          color: #586579;
+          line-height: 1.6;
+        }
+
+        .kmr-card a {
+          color: #0756a5;
+          font-weight: 600;
+        }
+
+        .kmr-status {
+          text-align: center;
+          padding: 25px;
+          color: #586579;
+        }
+
+        .kmr-error {
+          color: #b42318;
+        }
+
+        .kmr-notice {
+          border-left: 4px solid #0756a5;
+          background: #f5f9ff;
+        }
+
+        .demo-section {
+          background: #f3f8ff;
+          padding: 50px 20px;
+        }
+
+        .demo-container {
+          max-width: 1150px;
+          margin: auto;
+        }
+
+        .demo-heading {
+          text-align: center;
+          margin-bottom: 12px;
+          color: #123c70;
+          font-size: clamp(25px, 4vw, 36px);
+        }
+
+        .demo-subtitle {
+          text-align: center;
+          color: #52647a;
+          line-height: 1.8;
+          max-width: 780px;
+          margin: 0 auto 30px;
+        }
+
+        .demo-badge {
+          display: inline-block;
+          background: #dff7e9;
+          color: #13733d;
+          padding: 7px 13px;
+          border-radius: 30px;
+          font-size: 13px;
+          font-weight: 700;
+          margin-bottom: 14px;
+        }
+
+        .demo-card {
+          background: white;
+          border: 1px solid #e0eaf5;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 4px 16px rgba(0,0,0,.05);
+        }
+
+        .demo-banner {
+          width: 100%;
+          height: 190px;
+          object-fit: cover;
+          display: block;
+        }
+
+        .demo-content {
+          padding: 21px;
+        }
+
+        .demo-content h3 {
+          color: #164b83;
+          margin: 0 0 12px;
+          font-size: 20px;
+        }
+
+        .demo-meta {
+          color: #52647a;
+          line-height: 1.9;
+          font-size: 14px;
+        }
+
+        .demo-description {
+          color: #52647a;
+          line-height: 1.8;
+          white-space: pre-line;
+        }
+
+        .demo-register {
+          display: inline-block;
+          margin-top: 12px;
+          background: #0756a5;
+          color: white !important;
+          padding: 11px 18px;
+          border-radius: 7px;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .demo-register:hover {
+          background: #06447f;
+        }
+
+        .demo-language {
+          color: #164b83;
+          font-weight: 600;
+          margin-top: 16px;
+        }
+
+        @media(max-width: 600px) {
+          .kmr-hero {
+            padding: 45px 16px;
+          }
+
+          .demo-section {
+            padding: 35px 14px;
+          }
+
+          .demo-banner {
+            height: 160px;
+          }
+        }
+      `}</style>
+
+      {/* Homepage Hero */}
+      <section className="kmr-hero">
+        <h1>KMR CSC – Machanpalli</h1>
+
+        <p>
+          Welcome to KMR CSC Machanpalli. Find information about digital
+          services, student updates and village services in one place.
+        </p>
+
+        <a className="kmr-btn" href="#services">
+          Explore Services
+        </a>
       </section>
 
-      <section className="section" id="about">
-        <div className="section-heading">
-          <span className="tag">ABOUT OUR CENTRE</span>
-          <h2>Digital Services for Our Village</h2>
-          <p>
-            మా గ్రామ ప్రజలకు online applications, government
-            schemes మరియు student updates గురించి సులభమైన
-            సమాచారం అందించడం మా లక్ష్యం.
+      {/* Digital Services */}
+      <section className="kmr-section" id="services">
+        <h2>Our Digital Services</h2>
+
+        {loading ? (
+          <p className="kmr-status">Loading services...</p>
+        ) : error ? (
+          <p className="kmr-status kmr-error">{error}</p>
+        ) : services.length === 0 ? (
+          <p className="kmr-status">
+            Services will be updated soon.
           </p>
+        ) : (
+          <div className="kmr-grid">
+            {services.map((service) => (
+              <article className="kmr-card" key={service.id}>
+                <h3>{service.title}</h3>
+
+                <p>
+                  {service.short_description ||
+                    service.description ||
+                    "Service information will be updated soon."}
+                </p>
+
+                {service.price_label && (
+                  <p>{service.price_label}</p>
+                )}
+
+                <Link to={`/services/${service.id}`}>
+                  View Details →
+                </Link>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Free Online Demo Classes */}
+      <section className="demo-section" id="demo-classes">
+        <div className="demo-container">
+
+          <div style={{ textAlign: "center" }}>
+            <span className="demo-badge">
+              FREE ONLINE DEMO CLASSES
+            </span>
+          </div>
+
+          <h2 className="demo-heading">
+            No-Code & Low-Code Technology Training
+          </h2>
+
+          <p className="demo-subtitle">
+            Learn New Technologies – Without Traditional Coding!
+            <br />
+            కొత్త టెక్నాలజీలను నేర్చుకోండి –
+            ఎక్కువ Coding అవసరం లేకుండానే మీ Skills పెంచుకోండి!
+          </p>
+
+          <p className="demo-subtitle">
+            Join our free online demo sessions to understand courses,
+            explore practical concepts and learn how these tools are used
+            in real-world businesses.
+            <br />
+            కోర్సులో చేరే ముందు ఉచిత Demo Classesలో పాల్గొని,
+            ఏమి నేర్చుకోవచ్చు, వాటిని ఎలా ఉపయోగించవచ్చో తెలుసుకోండి.
+          </p>
+
+          <div style={{ textAlign: "center", marginBottom: "25px" }}>
+            <strong style={{ color: "#13733d" }}>
+              Live Online Classes via Zoom |
+              Zoom ద్వారా ప్రత్యక్ష Online తరగతులు
+            </strong>
+          </div>
+
+          {demoLoading ? (
+            <p className="kmr-status">
+              Loading Demo Classes...
+            </p>
+          ) : demoClasses.length === 0 ? (
+            <p className="kmr-status">
+              New Demo Classes will be announced soon.
+              <br />
+              కొత్త Demo Classes వివరాలు త్వరలో ప్రకటించబడతాయి.
+            </p>
+          ) : (
+            <div className="kmr-grid">
+              {demoClasses.map((demo) => (
+                <article className="demo-card" key={demo.id}>
+
+                  {demo.banner && (
+                    <img
+                      className="demo-banner"
+                      src={demo.banner}
+                      alt={`${demo.course_name} demo class`}
+                      loading="lazy"
+                    />
+                  )}
+
+                  <div className="demo-content">
+
+                    <span className="demo-badge">
+                      {demo.category === "IT"
+                        ? "IT COURSE"
+                        : "NON-IT COURSE"}
+                    </span>
+
+                    <h3>{demo.title}</h3>
+
+                    <p>
+                      <strong>Course:</strong> {demo.course_name}
+                    </p>
+
+                    {demo.trainer_name && (
+                      <p>
+                        <strong>Trainer:</strong> {demo.trainer_name}
+                      </p>
+                    )}
+
+                    <div className="demo-meta">
+                      <div>
+                        <strong>Date:</strong>{" "}
+                        {new Date(demo.scheduled_at).toLocaleDateString(
+                          "en-IN",
+                          {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric",
+                            timeZone: "Asia/Kolkata",
+                          }
+                        )}
+                      </div>
+
+                      <div>
+                        <strong>Time:</strong>{" "}
+                        {new Date(demo.scheduled_at).toLocaleTimeString(
+                          "en-IN",
+                          {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            timeZone: "Asia/Kolkata",
+                          }
+                        )} IST
+                      </div>
+
+                      <div>
+                        <strong>Duration:</strong>{" "}
+                        {demo.duration_minutes} Minutes
+                      </div>
+                    </div>
+
+                    {demo.description && (
+                      <p className="demo-description">
+                        {demo.description}
+                      </p>
+                    )}
+
+                    <p className="demo-language">
+                      Learn Before You Join!
+                      <br />
+                      కోర్సులో చేరే ముందు నేర్చుకోండి!
+                    </p>
+
+                    <a
+                      className="demo-register"
+                      href={REGISTRATION_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Register for Free Demo →
+                    </a>
+
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <p className="demo-subtitle" style={{ marginTop: "25px" }}>
+            Choose your interested course and register for a free demo.
+            <br />
+            మీకు నచ్చిన కోర్సును ఎంచుకొని ఉచిత Demo కోసం Registration చేయండి.
+          </p>
+
         </div>
       </section>
 
-      
-<section className="village-updates" id="updates">
-  <div className="updates-heading">
-    <span className="updates-label">OUR VILLAGE • OUR FUTURE</span>
-    <h2>Village Updates &amp; Information</h2>
-    <p>
-      గ్రామ ప్రజలకు ఉపయోగపడే ముఖ్యమైన సమాచారం,
-      విద్యా అప్డేట్స్ మరియు ఉచిత డెమో క్లాసులు.
-    </p>
-  </div>
+      {/* Latest Updates */}
+      <section className="kmr-section" id="updates">
+        <h2>Latest Updates</h2>
 
-  <div className="updates-cards">
-    {/* Student Updates */}
-    <article className="update-card">
-      <div className="update-image student-image">
-        <img
-          src="/images/student-services.jpg"
-          alt="Student education and scholarship updates"
-        />
-        <span className="update-tag">STUDENTS</span>
-      </div>
+        {loading ? (
+          <p className="kmr-status">Loading updates...</p>
+        ) : notices.length === 0 ? (
+          <p className="kmr-status">
+            No new notices available. Please visit again.
+          </p>
+        ) : (
+          <div className="kmr-grid">
+            {notices.map((notice) => (
+              <article className="kmr-card kmr-notice" key={notice.id}>
+                <h3>
+                  {notice.title || notice.headline || "Village Update"}
+                </h3>
 
-      <div className="update-content">
-        <h3>Student Updates</h3>
-        <p>
-          Scholarships, exam notifications, education
-          information మరియు విద్యార్థులకు ఉపయోగపడే అప్డేట్స్.
+                <p>
+                  {notice.description ||
+                    notice.message ||
+                    notice.content ||
+                    "Please contact KMR CSC for more information."}
+                </p>
+
+                {notice.created_at && (
+                  <small>
+                    {new Date(notice.created_at).toLocaleDateString("en-IN")}
+                  </small>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* About */}
+      <section className="kmr-section">
+        <h2>About KMR CSC</h2>
+
+        <p style={{ textAlign: "center", lineHeight: 1.8 }}>
+          KMR CSC provides information and assistance for digital services
+          and online applications to the people of Machanpalli.
         </p>
-        <Link to="/students" className="update-btn">
-          View Student Updates →
-        </Link>
-      </div>
-    </article>
 
-    {/* Free Demo Class */}
-    <article className="update-card">
-      <div className="update-image demo-image">
-        <img
-          src="/images/free-demo-class.jpg"
-          alt="Free demo class announcement"
-        />
-        <span className="update-tag demo-tag">FREE DEMO</span>
-      </div>
-
-      <div className="update-content">
-        <h3>Free Demo Classes</h3>
-        <p>
-          అందుబాటులో ఉన్న ఉచిత డెమో క్లాసులు, రిజిస్ట్రేషన్
-          వివరాలు మరియు కొత్త బ్యాచ్ సమాచారం.
+        <p style={{ textAlign: "center" }}>
+          <Link to="/about">Learn More →</Link>
         </p>
-        <a
-          href="YOUR_DEMO_REGISTRATION_LINK"
-          className="update-btn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Register for Demo →
-        </a>
-      </div>
-    </article>
-
-    {/* Village Information */}
-    <article className="update-card">
-      <div className="update-image village-image">
-        <img
-          src="/images/village-information.jpg"
-          alt="Village information and community updates"
-        />
-        <span className="update-tag village-tag">OUR VILLAGE</span>
-      </div>
-
-      <div className="update-content">
-        <h3>Village Information</h3>
-        <p>
-          మంచన్‌పల్లి గ్రామ సమాచారం, ప్రభుత్వ పథకాలు,
-          స్థానిక సేవలు మరియు ముఖ్యమైన గ్రామ అప్డేట్స్.
-        </p>
-        <a href="#services" className="update-btn">
-          Explore Village Services →
-        </a>
-      </div>
-    </article>
-  </div>
-</section>
-
+      </section>
     </main>
   );
 }

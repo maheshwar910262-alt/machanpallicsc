@@ -1,0 +1,171 @@
+
+.village-services-page {
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 20px;
+  color: #26364b;
+}
+
+.village-top {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.village-top h1 {
+  color: #17477b;
+  font-size: 30px;
+}
+
+.village-top p {
+  color: #64748b;
+}
+
+.village-home-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #17477b;
+  text-decoration: none;
+  margin-bottom: 15px;
+}
+
+.village-main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.village-info-section h2,
+.village-gallery h2 {
+  color: #17477b;
+  margin-bottom: 20px;
+}
+
+.village-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.village-info-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(0,0,0,.05);
+}
+
+.village-info-icon {
+  color: #1764a0;
+  background: #eaf3fc;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.village-info-card h3 {
+  color: #17477b;
+  margin-bottom: 5px;
+}
+
+.village-info-card h4 {
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 0;
+}
+
+.village-info-card p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.village-contact-details {
+  border-top: 1px solid #edf0f4;
+  margin-top: 12px;
+  padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.village-empty {
+  color: #b45309;
+  background: #fff7ed;
+  padding: 10px;
+  border-radius: 7px;
+}
+
+.village-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #176b46;
+  color: white;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.village-gallery {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.village-slider {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.village-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.village-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.village-slider-dots button {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+}
+
+.village-slider-dots button.active {
+  background: #17477b;
+}
+
+.village-services-footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #64748b;
+}
+
+@media (max-width: 800px) {
+  .village-main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .village-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .village-top h1 {
+    font-size: 24px;
+  }
+}

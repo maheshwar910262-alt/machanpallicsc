@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../services/api";
 import "./FreeDemo.css";
 
-import powerbiDemo from "../assets/powerbidemo.png";
 import image1 from "../assets/1st.png";
 import image2 from "../assets/2nd.png";
 import image3 from "../assets/3rd.png";
@@ -11,10 +11,15 @@ import image5 from "../assets/5th.png";
 import image6 from "../assets/6th.png";
 
 const demoImages = [image1, image2, image3, image4, image5, image6];
-const zoomUrl = "https://us02web.zoom.us/j/3366336633";
+
+const REGISTRATION_LINK = "https://vinaytechhouse.com/contact-us/";
+
 
 export default function FreeDemo() {
   const [current, setCurrent] = useState(0);
+  const [demoClasses, setDemoClasses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -24,74 +29,137 @@ export default function FreeDemo() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    async function fetchDemoClasses() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(`${API_BASE_URL}/demo-classes/`);
+
+        if (!response.ok) {
+          throw new Error("Unable to load demo classes");
+        }
+
+        const data = await response.json();
+        setDemoClasses(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Demo classes error:", err);
+        setError(
+          "Demo Classes load కాలేదు. Please try again later."
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchDemoClasses();
+  }, []);
+
   const previousImage = () => {
-    setCurrent((prev) => (prev - 1 + demoImages.length) % demoImages.length);
+    setCurrent(
+      (prev) => (prev - 1 + demoImages.length) % demoImages.length
+    );
   };
 
   const nextImage = () => {
     setCurrent((prev) => (prev + 1) % demoImages.length);
   };
 
+  const formatDate = (date) => {
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Kolkata",
+    });
+  };
+
+  const formatTime = (date) => {
+    return (
+      new Date(date).toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Kolkata",
+      }) + " IST"
+    );
+  };
+
   return (
     <main className="free-demo-page">
       <div className="free-demo-container">
+
+        {/* Main Heading and KMR Academy Banner */}
         <div className="demo-top-layout">
+
           <div className="demo-heading-text">
-            <h1>Free Demo Classes</h1>
+            <h1>Free Online Demo Classes</h1>
 
-            
-<p>
-  Learn Data Analytics, Excel, SQL, Power BI and Python to develop
-  job-relevant skills and prepare for career opportunities in IT
-  and Non-IT sectors.
-</p>
+            <p>
+              Learn Data Analytics, Advanced Excel, SQL, Power BI,
+              Power Apps, Power Automate, Microsoft Fabric and
+              Azure Databricks.
+            </p>
 
-<h2>ఉచిత డెమో క్లాసులు</h2>
+            <h2>ఉచిత ఆన్‌లైన్ డెమో క్లాసులు</h2>
 
-<p>
-  ఈ కోర్సులో Data Analytics, Excel, SQL, Power BI మరియు Python
-  నేర్చుకొని IT మరియు Non-IT రంగాల్లో ఉద్యోగ అవకాశాల కోసం
-  సిద్ధం కావచ్చు. ముందుగా ఉచిత డెమో క్లాస్‌కు హాజరై కోర్సు
-  గురించి తెలుసుకోండి.
-</p>
+            <p>
+              Data Analytics, Excel, SQL, Power BI మరియు ఇతర
+              ఆధునిక టెక్నాలజీలను నేర్చుకోండి. కోర్సులో చేరే
+              ముందు ఉచిత డెమో క్లాస్‌కు హాజరై వివరాలు తెలుసుకోండి.
+            </p>
 
-<p>
-  Degree final-year students, graduates, freshers and job seekers
-  can join the free demo to explore the course and understand
-  how these skills may support their career goals.
-</p>
+            <p>
+              Degree final-year students, graduates, freshers
+              and job seekers are welcome.
+              Students can understand the course content,
+              practical concepts and learning opportunities.
+            </p>
 
+            <p>
+              డిగ్రీ చివరి సంవత్సరం విద్యార్థులు, గ్రాడ్యుయేట్లు,
+              ఫ్రెషర్స్ మరియు ఉద్యోగాల కోసం ప్రయత్నిస్తున్నవారు
+              ఈ ఉచిత డెమో క్లాసుల్లో పాల్గొనవచ్చు.
+            </p>
+
+            <div className="demo-online-badge">
+              Live Online Classes via Zoom
+              <br />
+              Zoom ద్వారా ప్రత్యక్ష ఆన్‌లైన్ తరగతులు
+            </div>
           </div>
 
-          <a
-            href={zoomUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="demo-side-image-link"
-          >
-            <img
-              src={powerbiDemo}
-              alt="Power BI Free Demo Class"
-              className="demo-side-image"
-            />
-            <span>🔗 Join Live Demo</span>
-          </a>
+          {/* New KMR CSC Academy Banner */}
+          <div className="demo-banner-placeholder">
+            <div className="demo-banner-content">
+              <span>KMR CSC</span>
+
+              <h2>Machanpalli Academy</h2>
+
+              <h3>FREE ONLINE DEMO CLASSES</h3>
+
+              <p>Learn Before You Join!</p>
+
+              <p>
+                కోర్సులో చేరే ముందు ఉచిత డెమో క్లాస్‌లో పాల్గొనండి.
+              </p>
+
+              <a href="#scheduled-demos">
+                Explore Demo Classes →
+              </a>
+            </div>
+          </div>
+
         </div>
 
+        {/* Existing Image Slider */}
         <section className="demo-slider-section">
-          <a
-            href={zoomUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="demo-image-link"
-            aria-label="Click to join the live Zoom demo"
-          >
-            <img
-              src={demoImages[current]}
-              alt={`Free Demo Class Poster ${current + 1}`}
-              className="demo-slider-image"
-            />
-          </a>
+
+          <img
+            src={demoImages[current]}
+            alt={`Free Demo Class Poster ${current + 1}`}
+            className="demo-slider-image"
+          />
 
           <button
             type="button"
@@ -122,79 +190,231 @@ export default function FreeDemo() {
               />
             ))}
           </div>
+
         </section>
 
-        <p className="demo-image-note">
-          Click the image to join the live demo on Zoom.
-          <br />
-          డెమో క్లాస్‌లో చేరడానికి ఇమేజ్‌పై క్లిక్ చేయండి.
-        </p>
+        {/* Course Categories */}
+        <section className="demo-course-intro">
+          <h2>Explore Our Courses | మన కోర్సులు</h2>
 
+          <p>
+            Learn useful technology skills through simple
+            explanations and practical demonstrations.
+          </p>
+
+          <p>
+            సులభమైన వివరణలు మరియు ప్రాక్టికల్ డెమోల ద్వారా
+            కొత్త టెక్నాలజీ నైపుణ్యాలను నేర్చుకోండి.
+          </p>
+
+          <div className="demo-course-list">
+            <span>Advanced Excel</span>
+            <span>Power BI</span>
+            <span>SQL</span>
+            <span>Power Apps</span>
+            <span>Power Automate</span>
+            <span>Microsoft Fabric</span>
+            <span>Azure Databricks</span>
+            <span>Python & Web Development</span>
+            <span>Digital Marketing</span>
+          </div>
+        </section>
+
+        {/* Dynamic Django Demo Classes */}
+        <section
+          className="dynamic-demo-section"
+          id="scheduled-demos"
+        >
+          <h2>Upcoming Demo Classes</h2>
+
+          <h3>రాబోయే ఉచిత డెమో క్లాసులు</h3>
+
+          <p className="dynamic-demo-intro">
+            Check the available courses, demo dates and timings.
+            Register for the course you are interested in.
+            <br />
+            అందుబాటులో ఉన్న కోర్సులు, డెమో తేదీలు మరియు సమయాలను
+            చూసి మీకు నచ్చిన కోర్సుకు రిజిస్టర్ చేసుకోండి.
+          </p>
+
+          {loading ? (
+            <p className="demo-message">
+              Loading Demo Classes...
+            </p>
+          ) : error ? (
+            <p className="demo-message demo-error">
+              {error}
+            </p>
+          ) : demoClasses.length === 0 ? (
+            <div className="demo-message">
+              <h3>No Upcoming Demo Classes</h3>
+              <p>
+                New demo sessions will be announced soon.
+                <br />
+                కొత్త డెమో క్లాసుల వివరాలు త్వరలో ప్రకటించబడతాయి.
+              </p>
+            </div>
+          ) : (
+            <div className="dynamic-demo-grid">
+
+              {demoClasses.map((demo) => (
+                <article
+                  className="dynamic-demo-card"
+                  key={demo.id}
+                >
+
+                  {/* Banner uploaded from Django Admin */}
+                  {demo.banner && (
+                    <img
+                      src={demo.banner}
+                      alt={`${demo.course_name} Demo`}
+                      className="dynamic-demo-banner"
+                      loading="lazy"
+                    />
+                  )}
+
+                  <div className="dynamic-demo-content">
+
+                    <span className="dynamic-demo-category">
+                      {demo.category === "IT"
+                        ? "IT COURSES"
+                        : "NON-IT COURSES"}
+                    </span>
+
+                    <h3>{demo.course_name}</h3>
+
+                    <h4>{demo.title}</h4>
+
+                    {demo.description && (
+                      <p className="dynamic-demo-description">
+                        {demo.description}
+                      </p>
+                    )}
+
+                    <div className="dynamic-demo-details">
+
+                      {demo.trainer_name && (
+                        <p>
+                          <strong>Trainer:</strong>{" "}
+                          {demo.trainer_name}
+                        </p>
+                      )}
+
+                      <p>
+                        <strong>Date:</strong>{" "}
+                        {formatDate(demo.scheduled_at)}
+                      </p>
+
+                      <p>
+                        <strong>Time:</strong>{" "}
+                        {formatTime(demo.scheduled_at)}
+                      </p>
+
+                      <p>
+                        <strong>Duration:</strong>{" "}
+                        {demo.duration_minutes} Minutes
+                      </p>
+
+                      <p>
+                        <strong>Mode:</strong> Online via Zoom
+                      </p>
+
+                    </div>
+
+                    <div className="dynamic-demo-telugu">
+                      <strong>తెలుగులో:</strong>
+
+                      <p>
+                        ఈ కోర్సుకు సంబంధించిన ఉచిత ఆన్‌లైన్
+                        డెమో క్లాస్‌లో పాల్గొని, కోర్సు వివరాలు
+                        మరియు ప్రాక్టికల్ అంశాలను తెలుసుకోండి.
+                      </p>
+                    </div>
+
+                    
+
+{demo.zoom_url ? (
+  <a
+    href={demo.zoom_url}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="demo-join-button"
+  >
+    Join Live Zoom Class →
+  </a>
+) : (
+  <p className="demo-zoom-pending">
+    Zoom link will be announced soon.
+  </p>
+)}
+                  </div>
+                </article>
+              ))}
+
+            </div>
+          )}
+        </section>
+
+        {/* How to Join */}
         <section className="demo-join-details">
-          <h2>🔗 Join the Live Demo</h2>
+          <h2>How to Join? | ఎలా పాల్గొనాలి?</h2>
+
           <p>
-            <strong>Zoom Password:</strong> 3366
+            1. Choose your interested course.
+            <br />
+            మీకు నచ్చిన కోర్సును ఎంచుకోండి.
           </p>
+
           <p>
-            Zoom app ద్వారా లేదా browser లో link open చేసి demo class
-            లో join అవ్వండి.
+            2. Register through our registration form.
+            <br />
+            Registration Form ద్వారా నమోదు చేసుకోండి.
           </p>
+
+          <p>
+            3. Attend the live Zoom demo session.
+            <br />
+            Zoom ద్వారా ప్రత్యక్ష డెమో క్లాస్‌లో పాల్గొనండి.
+          </p>
+
+          <p>
+            4. Understand the course and ask your questions.
+            <br />
+            కోర్సు గురించి తెలుసుకొని మీ సందేహాలు అడగండి.
+          </p>
+
           <a
-            href={zoomUrl}
+            href={REGISTRATION_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className="demo-join-button"
           >
-            Join Live Demo →
+            Register for Free Demo →
           </a>
         </section>
 
-        <section className="demo-class-types">
-          <article>
-            <h2>💻 Online Classes</h2>
-            <p>
-              Learn from home using online classes through Zoom,
-              subject to batch availability.
-            </p>
-            <p>ఇంటి నుంచే Zoom ద్వారా ఆన్‌లైన్ క్లాసులు వినవచ్చు.</p>
-          </article>
-
-          <article>
-            <h2>🏫 Offline Classes</h2>
-            <p>
-              Contact the training team to confirm classroom batches
-              and timings in Hyderabad.
-            </p>
-            <p>హైదరాబాద్‌లో ఆఫ్‌లైన్ క్లాసుల వివరాల కోసం సంప్రదించండి.</p>
-          </article>
-        </section>
-
+        {/* Contact */}
         <section className="demo-contact">
           <h2>Don't Miss the Free Demo!</h2>
+
+          <h3>ఉచిత డెమో క్లాస్ అవకాశాన్ని వదులుకోకండి!</h3>
+
           <p>
-            Call us at: <a href="tel:+919859831831">+91 9859 831 831</a>
+            Register now and explore the course before joining.
+            <br />
+            కోర్సులో చేరే ముందు ఉచిత డెమో కోసం నమోదు చేసుకోండి.
           </p>
-          <p>
-            Flat No: 606, Nilgiri Block, Adithya Enclave,
-            Beside Ameerpet Metro, Hyderabad 500 016.
-          </p>
+
           <a
-            href="https://vinaytechhouse.com/data-analytics-course-in-hyderabad/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="demo-join-button"
-          >
-            Explore Data Analytics Course
-          </a>
-          <a
-            href="https://vinaytechhouse.com/contact-us/"
+            href={REGISTRATION_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className="demo-contact-button"
           >
-            Contact Us
+            Student Registration / విద్యార్థుల నమోదు →
           </a>
         </section>
+
       </div>
     </main>
   );

@@ -1,0 +1,240 @@
+
+.blood-page {
+  min-height: 70vh;
+  background: #f8fafc;
+  padding-bottom: 60px;
+}
+
+.blood-hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #7f1d1d, #dc2626);
+  color: #ffffff;
+}
+
+.blood-tag {
+  display: inline-block;
+  padding: 7px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.blood-hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 0 0 15px;
+}
+
+.blood-hero > p {
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.blood-hero .blood-note {
+  margin-top: 15px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.blood-content {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 45px 20px;
+}
+
+.blood-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.blood-heading h2 {
+  color: #1e293b;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.blood-heading p {
+  color: #64748b;
+}
+
+.blood-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.blood-filters button {
+  border: 1px solid #dc2626;
+  background: #ffffff;
+  color: #b91c1c;
+  padding: 11px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.blood-filters button:hover,
+.blood-filters button.active {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.blood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.blood-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blood-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.blood-card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fee2e2;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.blood-card h3 {
+  color: #1e293b;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.blood-location {
+  display: inline-block;
+  background: #fff1f2;
+  color: #be123c;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.blood-address,
+.blood-phone {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+
+.blood-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.blood-call-btn,
+.blood-web-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.blood-call-btn {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.blood-web-btn {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.blood-call-btn:hover {
+  background: #b91c1c;
+}
+
+.blood-web-btn:hover {
+  background: #e2e8f0;
+}
+
+.blood-verified {
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.blood-message,
+.blood-empty {
+  text-align: center;
+  padding: 35px 20px;
+  color: #64748b;
+}
+
+.blood-error {
+  color: #b91c1c;
+}
+
+.blood-empty {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.blood-empty span {
+  font-size: 40px;
+}
+
+.blood-empty h3 {
+  color: #1e293b;
+  margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+  .blood-hero {
+    padding: 45px 18px;
+  }
+
+  .blood-content {
+    padding: 30px 15px;
+  }
+
+  .blood-heading h2 {
+    font-size: 25px;
+  }
+
+  .blood-filters {
+    gap: 8px;
+  }
+
+  .blood-filters button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .blood-grid {
+    grid-template-columns: 1fr;
+  }
+}

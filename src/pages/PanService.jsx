@@ -1,246 +1,448 @@
 
-import { Link } from "react-router-dom";
+import React from "react";
+import {
+  CreditCard,
+  FileText,
+  User,
+  CalendarDays,
+  ShieldCheck,
+  Phone,
+  Mail,
+  MessageCircle,
+  Clock,
+  AlertTriangle,
+  RefreshCw,
+  Smartphone,
+  MapPin
+} from "lucide-react";
+
 import "./PanService.css";
+
+const phone = "6301604797";
+const whatsapp = "https://wa.me/916301604797";
+const email = "cscmbnr@gmail.com";
 
 const services = [
   {
     number: "01",
     title: "కొత్త PAN కార్డు",
     subtitle: "New PAN Card",
+    icon: CreditCard,
     documents: [
       "ఆధార్ కార్డు",
-      "ఫోటో, సంతకం — అవసరమైతే",
+      "పాస్‌పోర్ట్ సైజ్ ఫోటో",
+      "సంతకం",
       "మొబైల్ నంబర్",
-      "ఈమెయిల్ ఐడీ",
-      "అధికారికంగా ఆమోదించిన గుర్తింపు పత్రాలు",
-    ],
+      "ఈమెయిల్ ఐడీ"
+    ]
   },
   {
     number: "02",
-    title: "పుట్టిన తేదీ సవరణ",
-    subtitle: "Date of Birth Correction",
+    title: "PAN పేరు సవరణ",
+    subtitle: "PAN Name Correction",
+    icon: User,
     documents: [
       "ప్రస్తుత PAN కార్డు వివరాలు",
       "ఆధార్ కార్డు",
-      "సరైన పుట్టిన తేదీకి ఆధార పత్రం",
-      "10వ తరగతి మెమో — అంగీకరిస్తే",
-      "మొబైల్ నంబర్, ఈమెయిల్ ఐడీ",
-    ],
+      "సరైన పేరుకు ఆధార పత్రం",
+      "మొబైల్ నంబర్",
+      "ఈమెయిల్ ఐడీ"
+    ]
   },
   {
     number: "03",
-    title: "PAN వివరాల సవరణ",
-    subtitle: "PAN Card Correction",
+    title: "PAN పుట్టిన తేదీ సవరణ",
+    subtitle: "PAN Date of Birth Correction",
+    icon: CalendarDays,
     documents: [
       "ప్రస్తుత PAN కార్డు వివరాలు",
       "ఆధార్ కార్డు",
-      "పేరు లేదా ఇతర సవరణకు ఆధార పత్రం",
-      "ఫోటో, సంతకం — అవసరమైతే",
-      "మొబైల్ నంబర్, ఈమెయిల్ ఐడీ",
-    ],
+      "10వ తరగతి మెమో",
+      "జనన ధృవీకరణ పత్రం లేదా అంగీకరించిన ఆధారం"
+    ]
   },
+  {
+    number: "04",
+    title: "తండ్రి / తల్లి పేరు సవరణ",
+    subtitle: "Father / Mother Name Correction",
+    icon: FileText,
+    documents: [
+      "ప్రస్తుత PAN కార్డు",
+      "ఆధార్ కార్డు",
+      "సరైన పేరుకు ఆధార పత్రం",
+      "అవసరాన్ని బట్టి ఇతర అధికారిక పత్రాలు"
+    ]
+  },
+  {
+    number: "05",
+    title: "PAN మొబైల్ నంబర్ మార్పు",
+    subtitle: "PAN Mobile Number / Email Update",
+    icon: Smartphone,
+    documents: [
+      "ప్రస్తుత PAN కార్డు",
+      "ఆధార్ కార్డు",
+      "కొత్త మొబైల్ నంబర్",
+      "కొత్త ఈమెయిల్ ఐడీ ఉంటే దాని వివరాలు"
+    ]
+  },
+  {
+    number: "06",
+    title: "PAN కార్డు Reprint",
+    subtitle: "Lost PAN / Reprint",
+    icon: RefreshCw,
+    documents: [
+      "PAN నంబర్ లేదా పాత PAN వివరాలు",
+      "ఆధార్ కార్డు",
+      "రిజిస్టర్డ్ మొబైల్ నంబర్",
+      "ఈమెయిల్ ఐడీ"
+    ]
+  },
+  {
+    number: "07",
+    title: "ఆధార్ చిరునామా మార్పు",
+    subtitle: "Aadhaar Address Update Assistance",
+    icon: MapPin,
+    documents: [
+      "ఆధార్ నంబర్ / ఆధార్ కార్డు",
+      "కొత్త చిరునామాకు అంగీకరించిన ఆధార పత్రం",
+      "రిజిస్టర్డ్ మొబైల్ నంబర్",
+      "అవసరమైన ఇతర పత్రాలు"
+    ]
+  },
+  {
+    number: "08",
+    title: "ఇతర PAN సేవలు",
+    subtitle: "Other PAN Services",
+    icon: ShieldCheck,
+    documents: [
+      "PAN వివరాల సవరణ",
+      "PAN Reprint సహాయం",
+      "PAN సంబంధిత ఇతర సేవలు",
+      "సేవ అందుబాటును ముందుగా నిర్ధారించుకోండి"
+    ]
+  }
 ];
 
 function PanService() {
+  const sendMessage = (serviceName) => {
+    const message = `నమస్కారం KMR CSC, నాకు ${serviceName} సేవ కావాలి. దయచేసి వివరాలు తెలియజేయండి.`;
+    return `${whatsapp}?text=${encodeURIComponent(message)}`;
+  };
+
   return (
     <main className="pan-page">
+
+      {/* HERO SECTION */}
       <section className="pan-hero">
+
         <span className="pan-badge">
-          మాచన్‌పల్లి గ్రామ ప్రజలకు మాత్రమే
+          KMR CSC - మాచన్‌పల్లి గ్రామ సేవా కేంద్రం
         </span>
 
-        <h1>PAN కార్డు సేవలు</h1>
+        <div className="pan-hero-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSARwJ5zffmWefGIis3ZRfuUemXf1B-bYWrHOYdF5feXQ&s=10"
+            alt="KMR CSC Machanpalli PAN Card Services"
+          />
+        </div>
+
+        <h1>PAN కార్డు మరియు ఆధార్ సేవలు</h1>
 
         <p className="pan-telugu">
-          కొత్త PAN కార్డు, పుట్టిన తేదీ సవరణ మరియు ఇతర
-          వివరాల సవరణకు సంబంధించిన సమాచారం తెలుసుకోండి.
+          కొత్త PAN కార్డు, PAN Correction, PAN మొబైల్
+          నంబర్ మార్పు, PAN Reprint మరియు ఆధార్
+          చిరునామా మార్పు సహాయం కోసం KMR CSC VLEని సంప్రదించండి.
         </p>
 
         <a href="#pan-options" className="pan-primary-btn">
           సేవలను చూడండి ↓
         </a>
+
       </section>
 
+      {/* IMPORTANT INFORMATION */}
+      <section className="pan-section">
+
+        <div className="pan-note">
+          <h2>📌 ముఖ్యమైన సమాచారం</h2>
+
+          <ul className="pan-documents">
+            <li>ఒక వ్యక్తికి ఒక PAN నంబర్ మాత్రమే ఉండాలి.</li>
+            <li>ఒకటి కంటే ఎక్కువ PAN నంబర్లు ఉంటే అదనపు PAN విషయంలో అధికారిక విధానాన్ని అనుసరించాలి.</li>
+            <li>PAN కార్డు మరియు ఆధార్ వివరాలను జాగ్రత్తగా భద్రపరచుకోండి.</li>
+            <li>OTP, PIN, పాస్‌వర్డ్ ఎవరికీ చెప్పవద్దు.</li>
+            <li>దరఖాస్తు రకం ఆధారంగా పత్రాలు మారవచ్చు.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      {/* SERVICES */}
       <section className="pan-section" id="pan-options">
+
         <div className="pan-heading">
-          <span>DOCUMENT CHECKLIST</span>
+          <span>KMR CSC SERVICES</span>
+
           <h2>మీకు కావలసిన సేవను ఎంచుకోండి</h2>
-          <p>దరఖాస్తుకు ముందు అవసరమైన పత్రాలను సిద్ధం చేసుకోండి.</p>
+
+          <p>
+            అవసరమైన పత్రాలను సిద్ధం చేసుకుని KMR CSC VLEని సంప్రదించండి.
+          </p>
         </div>
 
         <div className="pan-grid">
-          {services.map((service) => (
-            <article className="pan-card" key={service.number}>
-              <span className="pan-number">{service.number}</span>
 
-              <h2>{service.title}</h2>
-              <p className="pan-subtitle">{service.subtitle}</p>
+          {services.map((service) => {
+            const Icon = service.icon;
 
-              <h3>కావలసిన పత్రాలు</h3>
+            return (
+              <article className="pan-card" key={service.number}>
 
-              <ul className="pan-documents">
-                {service.documents.map((document) => (
-                  <li key={document}>
-                    <span aria-hidden="true">✓</span>
-                    {document}
-                  </li>
-                ))}
-              </ul>
+                <div className="pan-service-icon">
+                  <Icon size={28} />
+                </div>
 
-              <a
-                className="pan-outline-btn"
-                href="https://www.protean-tinpan.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                అధికారిక PAN పోర్టల్ ↗
-              </a>
-            </article>
-          ))}
+                <span className="pan-number">
+                  {service.number}
+                </span>
+
+                <h2>{service.title}</h2>
+
+                <p className="pan-subtitle">
+                  {service.subtitle}
+                </p>
+
+                <h3>కావలసిన పత్రాలు</h3>
+
+                <ul className="pan-documents">
+                  {service.documents.map((document) => (
+                    <li key={document}>
+                      <span>✓</span>
+                      {document}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  className="pan-whatsapp-btn"
+                  href={sendMessage(service.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={18} />
+                  KMR CSC ద్వారా సంప్రదించండి
+                </a>
+
+              </article>
+            );
+          })}
+
         </div>
 
         <div className="pan-note">
-          <h3>ముఖ్యమైన సమాచారం</h3>
+          <h3>ముఖ్యమైన గమనిక</h3>
+
           <p>
-            ఆధార్ మరియు 10వ తరగతి మెమోలో వివరాలు సరిపోకపోతే,
-            సంబంధిత సవరణకు ఏ పత్రాలు అంగీకరిస్తారో అధికారికంగా
-            నిర్ధారించుకోండి. అన్ని సందర్భాల్లో 10వ తరగతి మెమో
-            అంగీకరించబడుతుందని భావించకండి.
+            PAN మరియు Aadhaar సేవలకు అవసరమైన పత్రాలు,
+            ఫీజులు మరియు సేవా లభ్యతను ముందుగా KMR CSC VLE
+            ద్వారా నిర్ధారించుకోండి. అన్ని పత్రాలు అన్ని
+            దరఖాస్తులకు అంగీకరించబడతాయని భావించకండి.
           </p>
         </div>
+
       </section>
 
+      {/* APPLICATION PROCESS */}
       <section className="pan-section">
-        <div className="pan-note">
-          <h2>🔗 PAN–Aadhaar లింక్ స్థితి</h2>
-          <p>
-            మీ PAN కార్డుకు ఆధార్ లింక్ అయిందో లేదో అధికారిక
-            ఆదాయపు పన్ను శాఖ వెబ్‌సైట్‌లో తనిఖీ చేయండి.
-            లింకింగ్ అవసరం మరియు మినహాయింపులను అక్కడే నిర్ధారించుకోండి.
-          </p>
 
-          <a
-            className="pan-primary-btn"
-            href="https://www.incometax.gov.in/iec/foportal/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            అధికారిక వెబ్‌సైట్ తెరవండి ↗
-          </a>
+        <div className="pan-note">
+          <h2>📝 KMR CSC VLE ద్వారా ఎలా దరఖాస్తు చేసుకోవాలి?</h2>
+
+          <ol>
+            <li>మీకు కావలసిన సేవను ఎంచుకోండి.</li>
+            <li>WhatsApp ద్వారా KMR CSC VLEని సంప్రదించండి.</li>
+            <li>అవసరమైన పత్రాల వివరాలను తెలుసుకోండి.</li>
+            <li>CSC కేంద్రంలో అవసరమైన పత్రాలను సమర్పించండి.</li>
+            <li>ప్రభుత్వ / ప్రొవైడర్ ఫీజు మరియు CSC సేవా ఛార్జీలను ముందుగా తెలుసుకోండి.</li>
+            <li>దరఖాస్తు రసీదు మరియు acknowledgement number భద్రంగా ఉంచుకోండి.</li>
+          </ol>
         </div>
+
       </section>
 
-      <section className="pan-section gazette-section">
-        <div className="gazette-card">
-          <div className="gazette-icon">📄</div>
+      {/* DELIVERY */}
+      <section className="pan-section">
 
-          <div className="gazette-content">
-            <span className="pan-label">FORM DOWNLOAD</span>
-            <h2>గెజిట్ ఫారం — Annexure A</h2>
+        <div className="pan-note">
+
+          <h2>
+            <Clock size={22} />
+            PAN కార్డు డెలివరీ సమయం
+          </h2>
+
+          <div className="pan-delivery-grid">
+
+            <div>
+              <h3>కొత్త PAN కార్డు</h3>
+              <p>సుమారు 10–15 రోజులు</p>
+            </div>
+
+            <div>
+              <h3>PAN Correction</h3>
+              <p>సుమారు 10–30 రోజులు</p>
+            </div>
+
+          </div>
+
+          <p>
+            ఇవి అంచనా సమయాలు మాత్రమే. దరఖాస్తు పరిశీలన,
+            ఆమోదం, ప్రింటింగ్ మరియు పోస్టల్ సేవల ఆధారంగా
+            డెలివరీ సమయం మారవచ్చు.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* AADHAAR ADDRESS UPDATE INFORMATION */}
+      <section className="pan-section">
+
+        <div className="pan-note pan-aadhaar-note">
+
+          <h2>
+            <MapPin size={22} />
+            ఆధార్ చిరునామా మార్పు - ముఖ్యమైన సమాచారం
+          </h2>
+
+          <p>
+            మీ ఆధార్ కార్డులో చిరునామా మార్చుకోవాలనుకుంటే,
+            కొత్త చిరునామాకు అంగీకరించిన ఆధార పత్రం అవసరం కావచ్చు.
+            పత్రాల అంగీకారం మరియు అప్డేట్ విధానం అధికారిక
+            UIDAI నిబంధనలపై ఆధారపడి ఉంటాయి.
+          </p>
+
+          <p>
+            KMR CSC VLEని సంప్రదించి ఈ సేవకు సంబంధించిన
+            సహాయం మరియు అందుబాటును ముందుగా నిర్ధారించుకోండి.
+          </p>
+
+          <p className="pan-small-warning">
+            గమనిక: ఆధార్ అప్డేట్ సేవలు అందించడానికి
+            సంబంధిత అధికారిక అనుమతి మరియు సదుపాయం అవసరం.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* ONLY KMR CSC CONTACT */}
+      <section className="pan-contact">
+
+        <span className="pan-badge">
+          మాచన్‌పల్లి గ్రామ సేవా కేంద్రం
+        </span>
+
+        <h2>KMR CSC VLE ద్వారా సేవా సహాయం పొందండి</h2>
+
+        <p>
+          PAN కార్డు, PAN Correction, PAN మొబైల్ నంబర్ మార్పు,
+          Reprint మరియు అందుబాటులో ఉన్న ఆధార్ సేవల కోసం
+          KMR CSC VLE K. Maheshwar Reddyని సంప్రదించండి.
+        </p>
+
+        <div className="pan-contact-grid">
+
+          <div className="pan-contact-card">
+
+            <div className="pan-contact-icon">🏢</div>
+
+            <h3>KMR CSC / VLE</h3>
 
             <p>
-              పేరు మార్పుకు ఈ ఫారం అవసరమైతే, సంబంధిత
-              దరఖాస్తుకు సరిపోయే ఫారం ఉపయోగించండి.
+              <strong>సంప్రదించవలసిన వ్యక్తి:</strong>
+              <br />
+              K. Maheshwar Reddy
+            </p>
+
+            <p>
+              <strong>సేవలు:</strong>
+              <br />
+              PAN, Correction, Reprint, అందుబాటులో ఉన్న Aadhaar సేవలు
+            </p>
+
+            <p className="pan-contact-number">
+              <strong>Mobile:</strong> {phone}
             </p>
 
             <a
               className="pan-primary-btn"
-              href="/forms/NAnnexure-A.pdf"
-              download="NAnnexure-A.pdf"
+              href={`tel:${phone}`}
             >
-              ఫారం డౌన్‌లోడ్ చేయండి ↓
+              <Phone size={18} />
+              Call CSC VLE
             </a>
+
+            <a
+              className="pan-whatsapp-btn"
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={18} />
+              WhatsApp Now
+            </a>
+
+            <a
+              className="pan-email-btn"
+              href={`mailto:${email}`}
+            >
+              <Mail size={18} />
+              Email CSC
+            </a>
+
           </div>
-        </div>
-      </section>
 
-      <section className="pan-contact">
-        <span className="pan-badge">స్థానిక సేవా సహాయం</span>
-
-        <h2>మాచన్‌పల్లి గ్రామ PAN దరఖాస్తు సహాయం</h2>
-        <p>
-          మాచన్‌పల్లి గ్రామ ప్రజలు దరఖాస్తు సహాయం కోసం
-          క్రింది కేంద్రాన్ని సంప్రదించవచ్చు.
-        </p>
-
-        <div className="pan-contact-card">
-          <div className="pan-contact-icon">🏢</div>
-
-          <h3>గ్యాస్ ఆఫీస్, మాచన్‌పల్లి</h3>
-
-          <p>
-            <strong>సంప్రదించవలసిన వ్యక్తి:</strong>
-            <br />
-            శ్రీ K. Mallikarjun Reddy
-          </p>
-<p>లేదా</p>
-          <p>
-            <strong>CSC / VLE పేరు:</strong> KMR
-          </p>
-
-          <p className="pan-contact-number">
-            <strong>మొబైల్:</strong> 63016047947
-          </p>
-
-          <a className="pan-primary-btn" href="tel:63016047947">
-            📞 VLE KMR కి కాల్ చేయండి
-          </a>
         </div>
 
         <p className="pan-village-notice">
-          ఈ సేవా సహాయం మాచన్‌పల్లి గ్రామ ప్రజల కోసం మాత్రమే.
-          పత్రాలు, ఫీజులు మరియు సేవ లభ్యతను ముందుగా నిర్ధారించుకోండి.
+          మాచన్‌పల్లి గ్రామ ప్రజలు సేవల వివరాల కోసం
+          KMR CSC VLEని సంప్రదించండి.
         </p>
+
       </section>
 
+      {/* SAFETY */}
       <section className="pan-section">
+
         <div className="pan-note pan-safety-note">
-          <h2>🔒 మీ PAN వివరాలను సురక్షితంగా ఉంచుకోండి</h2>
+
+          <h2>
+            <AlertTriangle size={22} />
+            మీ వ్యక్తిగత వివరాలను సురక్షితంగా ఉంచుకోండి
+          </h2>
 
           <ul className="pan-documents">
-            <li>
-              <span>⚠️</span>
-              మీ PAN నంబర్‌ను తెలియని వ్యక్తులతో పంచుకోవద్దు.
-            </li>
-            <li>
-              <span>⚠️</span>
-              PAN కార్డు పూర్తి ఫోటోను అనవసరంగా WhatsAppలో పంపవద్దు.
-            </li>
-            <li>
-              <span>⚠️</span>
-              OTP, బ్యాంకు PIN, పాస్‌వర్డ్ ఎవరికీ చెప్పవద్దు.
-            </li>
-            <li>
-              <span>⚠️</span>
-              మీ PAN వివరాలను అధికారిక ప్రభుత్వ పోర్టల్ లేదా
-              ధృవీకరించిన అధికారిక సేవా కేంద్రంలో మాత్రమే సమర్పించండి.
-            </li>
-            <li>
-              <span>⚠️</span>
-              ఫోన్ లేదా మెసేజ్ ద్వారా వివరాలు అడిగే వ్యక్తి
-              గుర్తింపును ముందుగా నిర్ధారించుకోండి.
-            </li>
+            <li>మీ PAN మరియు Aadhaar వివరాలను జాగ్రత్తగా ఉంచుకోండి.</li>
+            <li>OTP, బ్యాంకు PIN, పాస్‌వర్డ్ ఎవరికీ చెప్పవద్దు.</li>
+            <li>అవసరం లేనప్పుడు పూర్తి ఆధార్ లేదా PAN ఫోటోలను WhatsAppలో పంపవద్దు.</li>
+            <li>మీ పత్రాలను అధికారికంగా అనుమతించబడిన సేవా ప్రక్రియలో మాత్రమే సమర్పించండి.</li>
+            <li>మీ వ్యక్తిగత వివరాలను ఈ వెబ్‌సైట్‌లో నమోదు చేయవలసిన అవసరం లేదు.</li>
           </ul>
 
-          <p>
-            <strong>ముఖ్య గమనిక:</strong> VLE KMR పేరుతో వచ్చిన
-            కాల్ లేదా సందేశమైనా మీ OTP లేదా పాస్‌వర్డ్‌ను
-            పంచుకోవద్దు. ఈ వెబ్‌సైట్‌లో PAN నంబర్ నమోదు
-            చేయవలసిన అవసరం లేదు.
-          </p>
         </div>
+
       </section>
 
-      <div className="pan-back">
-        <Link to="/">← హోమ్ పేజీకి తిరిగి వెళ్లండి</Link>
-      </div>
-
+      {/* DISCLAIMER */}
       <p className="pan-disclaimer">
-        KMR Village Services ఒక స్వతంత్ర సమాచార వెబ్‌సైట్ మాత్రమే;
-        ఇది అధికారిక ప్రభుత్వ వెబ్‌సైట్ కాదు. PAN దరఖాస్తు అర్హత,
-        ఫీజులు, పత్రాలు మరియు PAN–Aadhaar నియమాలను అధికారిక
-        పోర్టల్‌లో నిర్ధారించుకోండి.
+        KMR Village Services ఒక స్వతంత్ర స్థానిక సమాచార
+        మరియు CSC దరఖాస్తు సహాయక వెబ్‌సైట్ మాత్రమే.
+        ఇది ప్రభుత్వ అధికారిక వెబ్‌సైట్ కాదు.
+        PAN మరియు Aadhaar దరఖాస్తుల అర్హత, పత్రాలు,
+        ఫీజులు, ఆమోదం మరియు సేవల లభ్యత సంబంధిత
+        అధికారిక నిబంధనలపై ఆధారపడి ఉంటాయి.
       </p>
+
     </main>
   );
 }

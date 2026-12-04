@@ -1,18 +1,35 @@
 
 import { useState } from "react";
 import { Link, Routes, Route } from "react-router-dom";
+
 import ServiceCard from "./components/ServiceCard";
+import StudentServices from "./pages/StudentServices";
 import PanService from "./pages/PanService";
 import ServiceInfo from "./pages/ServiceInfo";
 import VoterPage from "./pages/VoterPage";
-import CSCApplicationForm from "./components/CSCApplicationForm";
+import DemoPopup from "./components/DemoPopup";
 import "./App.css";
+
 import studentsImage from "./assets/logocsc.png";
 import FreeDemo from "./pages/FreeDemo";
 import freeDemoImage from "./assets/free-demo-class.png";
 import studentUpdatesImage from "./assets/student-updates.jpg";
+
 import About from "./pages/About";
-import cscLogo from "./assets/logocsc.png";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+
+import VillageServices from "./pages/VillageServices";
+import BloodDonation from "./pages/BloodDonation";
+import Blogs from "./pages/Blogs";
+import BlogDetails from "./pages/BlogDetails";
+import PVCBooking from "./pages/PVCBooking";
+import AllServices from "./pages/AllServices";
+import DynamicServiceDetails from "./pages/DynamicServiceDetails";
+import BookingForm from "./pages/BookingForm";
+import Contact from "./pages/Contact";
+
+
 const services = [
   {
     title: "PAN Card",
@@ -38,44 +55,45 @@ const services = [
     title: "ABHA Card",
     description: "డిజిటల్ హెల్త్ అకౌంట్ సమాచారం.",
     icon: "🏥",
-    link: "https://abha.abdm.gov.in/",
+    link: "/all-services",
   },
   {
     title: "e-Shram Card",
     description: "అసంఘటిత కార్మికుల రిజిస్ట్రేషన్ సమాచారం.",
     icon: "👷",
-    link: "https://eshram.gov.in/",
+    link: "/all-services",
   },
   {
     title: "DigiLocker",
     description: "డిజిటల్ పత్రాలు మరియు సర్టిఫికెట్లు.",
     icon: "📁",
-    link: "https://www.digilocker.gov.in/",
+    link: "/all-services",
   },
   {
     title: "Student Services",
     description: "విద్యార్థుల స్కాలర్‌షిప్‌లు మరియు విద్యా సమాచారం.",
     icon: "🎓",
-    link: "/students",
+    link: "/all-services",
     internal: true,
   },
   {
     title: "Tele-Law",
     description: "ఆన్‌లైన్ న్యాయ సహాయం గురించి సమాచారం.",
     icon: "⚖️",
-    link: "https://tele-law.in/",
+    link: "/all-services",
   },
 ];
 
+
 const updates = [
   {
-  title: "Student Updates",
-  image: studentUpdatesImage,
-  description: "Student news, scholarships and education updates.",
-  link: "/student-updates",
-  button: "View Updates →",
-  internal: true,
-},
+    title: "Student Updates",
+    image: studentUpdatesImage,
+    description: "Student news, scholarships and education updates.",
+    link: "/student-updates",
+    button: "View Updates →",
+    internal: true,
+  },
   {
     title: "Free Demo Classes",
     image: freeDemoImage,
@@ -90,10 +108,28 @@ const updates = [
     image: "/images/village-services.jpg",
     description:
       "మాచన్‌పల్లి గ్రామ సమాచారం, ప్రభుత్వ పథకాలు మరియు స్థానిక సేవలు.",
-    link: "#services",
+    link: "/village-services",
     button: "View Village Services →",
+    internal: true,
+  },
+  {
+    title: "PVC Card Booking",
+    description:
+      "Aadhaar, PAN, e-Shram, Driving Licence PVC Card Booking.",
+    link: "/pvc-booking",
+    button: "Book PVC Card →",
+    internal: true,
+  },
+  {
+    title: "Blood Donation Information",
+    description:
+      "Find verified blood banks and donation centres in Hyderabad and Mahabubnagar.",
+    link: "/blood-donation",
+    button: "Find Blood Banks →",
+    internal: true,
   },
 ];
+
 
 function Home() {
   const [search, setSearch] = useState("");
@@ -104,7 +140,8 @@ function Home() {
 
   return (
     <main>
-    
+
+      {/* HERO SECTION */}
       <section className="hero" id="home">
         <div className="hero-content">
           <span className="tag">WELCOME TO MACHANPALLI</span>
@@ -123,18 +160,21 @@ function Home() {
           </a>
         </div>
 
-         <img
-        src={studentsImage}
-        alt="Student Services"
-        className="service-image"
-      />
-        
+        <img
+          src={studentsImage}
+          alt="Student Services"
+          className="service-image"
+        />
       </section>
 
+
+      {/* ABOUT SECTION */}
       <section className="section" id="about">
         <div className="section-heading">
           <span className="tag">ABOUT OUR CENTRE</span>
+
           <h2>Digital Services for Our Village</h2>
+
           <p>
             గ్రామ ప్రజలకు ఆన్‌లైన్ దరఖాస్తులు, ప్రభుత్వ పథకాలు,
             విద్యార్థుల అప్డేట్స్ మరియు అధికారిక వెబ్‌సైట్
@@ -143,10 +183,14 @@ function Home() {
         </div>
       </section>
 
+
+      {/* UPDATES SECTION */}
       <section className="section updates-section" id="updates">
         <div className="section-heading">
           <span className="tag">LATEST INFORMATION</span>
+
           <h2>Village Updates &amp; Information</h2>
+
           <p>
             విద్యార్థులు మరియు గ్రామ ప్రజలకు ఉపయోగపడే
             ముఖ్యమైన సమాచారం ఇక్కడ తెలుసుకోండి.
@@ -156,10 +200,14 @@ function Home() {
         <div className="updates-grid">
           {updates.map((item) => (
             <article className="update-card" key={item.title}>
-              <img src={item.image} alt={item.title} />
+
+              {item.image && (
+                <img src={item.image} alt={item.title} />
+              )}
 
               <div className="update-content">
                 <h3>{item.title}</h3>
+
                 <p>{item.description}</p>
 
                 {item.internal ? (
@@ -196,7 +244,10 @@ function Home() {
         </div>
       </section>
 
-      {/* <section className="section" id="students">
+
+      {/* STUDENT SECTION - CURRENTLY DISABLED */}
+      {/*
+      <section className="section" id="students">
         <div className="section-heading">
           <span className="tag">FOR STUDENTS</span>
           <h2>Student Services</h2>
@@ -207,19 +258,24 @@ function Home() {
 
           <a
             className="primary-btn"
-            href="https://scholarships.gov.in/"
+            href=""
             target="_blank"
             rel="noopener noreferrer"
           >
             National Scholarship Portal →
           </a>
         </div>
-      </section> */}
+      </section>
+      */}
 
+
+      {/* ONLINE SERVICES SECTION */}
       <section className="section services-section" id="services">
         <div className="section-heading">
           <span className="tag">ONLINE SERVICES</span>
+
           <h2>Government &amp; Digital Services</h2>
+
           <p>
             మీకు కావలసిన సేవను ఎంచుకుని అధికారిక వెబ్‌సైట్‌లో
             వివరాలు తెలుసుకోండి.
@@ -245,9 +301,14 @@ function Home() {
                 key={service.title}
               >
                 <span className="service-icon">{service.icon}</span>
+
                 <h3>{service.title}</h3>
+
                 <p>{service.description}</p>
-                <span className="service-link">View Details →</span>
+
+                <span className="service-link">
+                  View Details →
+                </span>
               </Link>
             ) : (
               <ServiceCard
@@ -274,8 +335,11 @@ function Home() {
         </p>
       </section>
 
+
+      {/* CONTACT SECTION */}
       <section className="contact-section" id="contact">
         <span className="tag">MACHANPALLI VILLAGE</span>
+
         <h2>Online Services కోసం సహాయం కావాలా?</h2>
 
         <p>
@@ -298,65 +362,105 @@ function Home() {
           Call VLE KMR
         </a>
       </section>
+
     </main>
   );
 }
 
+
 function App() {
   return (
     <div className="website">
-      <header className="header">
-       <Link className="brand" to="/">
-  <img src={cscLogo} alt="KMR CSC Machanpalli Logo" />
-  <div>
-    <h2>KMR Village Services</h2>
-    <p>Machanpalli Digital Help Centre</p>
-  </div>
-</Link>
 
-        <nav>
-          <Link to="/">Home</Link>
-          <a href="/#about">About</a>
-          <a href="/#students">Students</a>
-          <a href="/#services">Services</a>
-          <a href="/#updates">Updates</a>
-          <a href="/#contact">Contact</a>
-        </nav>
-      </header>
-        
+      <Header />
 
-      
-<Routes>
-  <Route path="/" element={<Home />} />
+      <Routes>
 
-  <Route path="/pan" element={<PanService />} />
+        <Route path="/" element={<Home />} />
 
-  <Route
-    path="/students"
-    element={<ServiceInfo title="Student Services" />}
-  />
+        <Route path="/pan" element={<PanService />} />
 
-  <Route path="/voter" element={<VoterPage />} />
+        <Route
+          path="/students"
+          element={<ServiceInfo title="Student Services" />}
+        />
 
-  <Route
-    path="/abha"
-    element={<ServiceInfo title="ABHA Card Services" />}
-  />
-  
-  <Route path="/free-demo" element={<FreeDemo />} />
-  <Route path="/about" element={<About />} />
-</Routes>
+        <Route
+          path="/all-services"
+          element={<AllServices />}
+        />
 
-      <footer>
-        <p>
-          © {new Date().getFullYear()} KMR Village Services.
-          All rights reserved.
-        </p>
-        <p>
-          Independent village information website.
-          Not affiliated with a government department.
-        </p>
-      </footer>
+        <Route
+          path="/services/:id"
+          element={<DynamicServiceDetails />}
+        />
+
+        <Route
+          path="/student-updates"
+          element={<StudentServices />}
+        />
+
+        <Route
+          path="/apply/:id"
+          element={<BookingForm />}
+        />
+
+        <Route
+          path="/village-services"
+          element={<VillageServices />}
+        />
+
+        {/* BLOOD DONATION PAGE */}
+        <Route
+          path="/blood-donation"
+          element={<BloodDonation />}
+        />
+
+        <Route
+          path="/blogs"
+          element={<Blogs />}
+        />
+
+        <Route
+          path="/blogs/:slug"
+          element={<BlogDetails />}
+        />
+
+        <Route
+          path="/pvc-booking"
+          element={<PVCBooking />}
+        />
+
+        <Route
+          path="/voter"
+          element={<VoterPage />}
+        />
+
+        <Route
+          path="/contact"
+          element={<Contact />}
+        />
+
+        <Route
+          path="/abha"
+          element={<ServiceInfo title="ABHA Card Services" />}
+        />
+
+        <Route
+          path="/free-demo"
+          element={<FreeDemo />}
+        />
+
+        <Route
+          path="/about"
+          element={<About />}
+        />
+
+      </Routes>
+
+      <Footer />
+  <DemoPopup />
+
     </div>
   );
 }

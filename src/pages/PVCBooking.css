@@ -1,0 +1,455 @@
+
+/* KMR CSC PVC BOOKING */
+
+.pvc-page {
+  min-height: 100vh;
+  padding: 25px 16px;
+  background: #f5f7fb;
+  color: #263445;
+  font-family: "Noto Sans Telugu", "Nirmala UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.pvc-page * {
+  box-sizing: border-box;
+}
+
+.pvc-page a {
+  text-decoration: none;
+}
+
+.pvc-section,
+.pvc-hero,
+.pvc-contact,
+.pvc-admin-section {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto 27px;
+}
+
+/* HERO */
+
+.pvc-hero {
+  padding: 35px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 18px;
+}
+
+.pvc-badge {
+  display: inline-block;
+  padding: 7px 15px;
+  margin-bottom: 15px;
+  color: #155eaa;
+  background: #eaf3ff;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pvc-hero h1 {
+  margin: 10px 0;
+  color: #123b72;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.pvc-hero > p {
+  max-width: 720px;
+  margin: 0 auto 22px;
+  color: #596579;
+  font-size: 15px;
+}
+
+/* HEADINGS */
+
+.pvc-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.pvc-heading > span {
+  color: #1769aa;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pvc-heading h2 {
+  margin: 8px 0;
+  color: #123b72;
+  font-size: clamp(21px, 3vw, 28px);
+}
+
+.pvc-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* GRID */
+
+.pvc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pvc-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(30, 55, 90, 0.05);
+}
+
+.pvc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 13px;
+  color: #fff;
+  background: #155eaa;
+  border-radius: 13px;
+}
+
+.pvc-card h2 {
+  margin: 0 0 4px;
+  color: #123b72;
+  font-size: 20px;
+}
+
+.pvc-subtitle {
+  margin: 0 0 12px;
+  color: #8390a2;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pvc-description {
+  color: #526174;
+  font-size: 14px;
+}
+
+.pvc-card h3 {
+  margin: 10px 0;
+  padding-top: 10px;
+  color: #334155;
+  font-size: 15px;
+  border-top: 1px solid #edf0f5;
+}
+
+.pvc-card ul,
+.pvc-safety ul {
+  padding-left: 20px;
+  margin: 5px 0 18px;
+}
+
+.pvc-card li,
+.pvc-safety li {
+  padding: 4px 0;
+  color: #526174;
+  font-size: 14px;
+}
+
+/* BUTTONS */
+
+.pvc-main-btn,
+.pvc-book-btn,
+.pvc-call-btn,
+.pvc-whatsapp-btn,
+.pvc-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pvc-main-btn,
+.pvc-call-btn,
+.pvc-admin-btn {
+  background: #155eaa;
+}
+
+.pvc-book-btn,
+.pvc-whatsapp-btn {
+  background: #168b50;
+}
+
+.pvc-book-btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+.pvc-book-note {
+  margin: 10px 0 0;
+  color: #758196;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* BOOKING STEPS */
+
+.pvc-info,
+.pvc-payment,
+.pvc-safety {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+}
+
+.pvc-info h2,
+.pvc-payment h2,
+.pvc-safety h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: #123b72;
+  font-size: 21px;
+}
+
+.pvc-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.pvc-steps > div {
+  padding: 16px;
+  background: #f1f7ff;
+  border-radius: 10px;
+}
+
+.pvc-steps span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+  color: #fff;
+  background: #155eaa;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.pvc-steps h3 {
+  margin: 0 0 7px;
+  color: #123b72;
+  font-size: 15px;
+}
+
+.pvc-steps p,
+.pvc-payment > p {
+  margin: 0;
+  color: #596579;
+  font-size: 13px;
+}
+
+/* PAYMENT */
+
+.pvc-payment {
+  background: #f8fffb;
+  border-left: 5px solid #168b50;
+}
+
+.pvc-payment-points {
+  margin-top: 14px;
+}
+
+.pvc-payment-points p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #247247;
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.pvc-contact {
+  padding: 28px;
+  text-align: center;
+  background: #edf5ff;
+  border-radius: 18px;
+}
+
+.pvc-contact h2 {
+  color: #123b72;
+  font-size: 25px;
+}
+
+.pvc-contact-card {
+  max-width: 430px;
+  padding: 24px;
+  margin: 20px auto 0;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+}
+
+.pvc-contact-icon {
+  color: #155eaa;
+}
+
+.pvc-contact-card h3 {
+  color: #123b72;
+}
+
+.pvc-contact-card p {
+  color: #596579;
+  font-size: 14px;
+}
+
+.pvc-phone {
+  font-size: 20px !important;
+  font-weight: 800;
+  color: #155eaa !important;
+}
+
+.pvc-contact-card .pvc-call-btn,
+.pvc-contact-card .pvc-whatsapp-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* SAFETY */
+
+.pvc-safety {
+  background: #fffaf0;
+  border-left: 5px solid #e4a322;
+}
+
+.pvc-safety h2 {
+  color: #825300;
+}
+
+.pvc-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 13px;
+  color: #855800;
+  background: #fff0c9;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* ADMIN */
+
+.pvc-admin-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dce5f1;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.pvc-admin-card h2 {
+  color: #123b72;
+}
+
+.pvc-admin-card p {
+  color: #596579;
+  font-size: 14px;
+}
+
+/* DISCLAIMER */
+
+.pvc-disclaimer {
+  max-width: 1150px;
+  padding: 16px;
+  margin: 20px auto 0;
+  color: #64748b;
+  background: #e9edf3;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .pvc-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .pvc-page {
+    padding: 13px 10px;
+  }
+
+  .pvc-hero {
+    padding: 23px 15px;
+  }
+
+  .pvc-hero h1 {
+    font-size: 25px;
+  }
+
+  .pvc-hero > p {
+    font-size: 14px;
+  }
+
+  .pvc-grid,
+  .pvc-steps {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pvc-card {
+    padding: 19px;
+  }
+
+  .pvc-info,
+  .pvc-payment,
+  .pvc-safety {
+    padding: 17px;
+  }
+
+  .pvc-info h2,
+  .pvc-payment h2,
+  .pvc-safety h2 {
+    font-size: 18px;
+  }
+
+  .pvc-contact {
+    padding: 20px 13px;
+  }
+
+  .pvc-contact h2 {
+    font-size: 21px;
+  }
+
+  .pvc-main-btn,
+  .pvc-book-btn,
+  .pvc-call-btn,
+  .pvc-whatsapp-btn,
+  .pvc-admin-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .pvc-disclaimer {
+    font-size: 11px;
+  }
+}

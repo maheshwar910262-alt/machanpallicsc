@@ -1,0 +1,180 @@
+
+.student-services-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 20px;
+  color: #24364b;
+}
+
+.student-services-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.student-home-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: #17477b;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.student-heading-icon {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  color: #1764a0;
+  background: #eaf3fc;
+  border-radius: 16px;
+}
+
+.student-services-header h1 {
+  color: #17477b;
+  font-size: 32px;
+  margin: 15px 0 8px;
+}
+
+.student-services-header p {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.student-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.student-service-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e0e8f1;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.045);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.student-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.student-card-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: #1764a0;
+  background: #eaf3fc;
+  border-radius: 13px;
+}
+
+.student-service-card h2 {
+  color: #17477b;
+  font-size: 20px;
+  margin: 20px 0 7px;
+}
+
+.student-service-card h3 {
+  color: #64748b;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+
+.student-card-description {
+  color: #58677a;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.student-view-button {
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #17477b;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.student-view-button:hover {
+  background: #10345e;
+}
+
+.student-card-details {
+  margin-top: 15px;
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 9px;
+}
+
+.student-no-info {
+  text-align: center;
+  color: #b45309;
+  background: #fff7ed;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.student-info-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-info-item h4 {
+  color: #17477b;
+}
+
+.student-info-item p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.student-info-item a {
+  color: #1764a0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.student-services-footer {
+  text-align: center;
+  color: #64748b;
+  padding: 30px 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .student-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .student-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-services-header h1 {
+    font-size: 26px;
+  }
+
+  .student-service-card {
+    padding: 20px;
+  }
+}
