@@ -1,4 +1,5 @@
-﻿export const API_BASE_URL =
+﻿
+export const API_BASE_URL =
   "https://kmr-csc-backend-12.onrender.com/api";
 
 async function getData(endpoint) {

@@ -10,6 +10,7 @@ function Home() {
   const [services, setServices] = useState([]);
   const [notices, setNotices] = useState([]);
   const [demoClasses, setDemoClasses] = useState([]);
+  const [popupDemo, setPopupDemo] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [demoLoading, setDemoLoading] = useState(true);
@@ -59,7 +60,9 @@ function Home() {
 
         const data = await response.json();
 
-        setDemoClasses(Array.isArray(data) ? data : []);
+        const availableDemos = Array.isArray(data) ? data : [];
+        setDemoClasses(availableDemos);
+        setPopupDemo(availableDemos.length > 0 ? availableDemos[0] : null);
       } catch (err) {
         console.error("Demo Classes API error:", err);
         setDemoClasses([]);
@@ -74,6 +77,69 @@ function Home() {
 
   return (
     <main className="kmr-home">
+      {popupDemo && (
+        <div
+          className="demo-popup-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="New demo class announcement"
+        >
+          <article className="demo-popup">
+            <button
+              type="button"
+              className="demo-popup-close"
+              onClick={() => setPopupDemo(null)}
+              aria-label="Close demo class popup"
+            >
+              ×
+            </button>
+
+            {popupDemo.banner && (
+              <img
+                className="demo-popup-image"
+                src={popupDemo.banner}
+                alt={`${popupDemo.course_name || "Demo"} demo class`}
+              />
+            )}
+
+            <div className="demo-popup-content">
+              <span className="demo-badge">NEW FREE DEMO CLASS</span>
+              <h2>{popupDemo.title}</h2>
+              <p><strong>Course:</strong> {popupDemo.course_name}</p>
+              {popupDemo.description && <p>{popupDemo.description}</p>}
+              {popupDemo.scheduled_at && (
+                <p>
+                  <strong>Date &amp; Time:</strong>{" "}
+                  {new Date(popupDemo.scheduled_at).toLocaleString("en-IN", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                    timeZone: "Asia/Kolkata",
+                  })} IST
+                </p>
+              )}
+              <div className="demo-popup-actions">
+                <a
+                  href={REGISTRATION_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Contact Us
+                </a>
+                {popupDemo.zoom_url && (
+                  <a
+                    className="demo-popup-join"
+                    href={popupDemo.zoom_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Join Zoom Class
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        </div>
+      )}
       <style>{`
         .kmr-home {
           color: #172033;
@@ -256,6 +322,89 @@ function Home() {
           color: #164b83;
           font-weight: 600;
           margin-top: 16px;
+        }
+
+
+        /* Latest Demo Class popup */
+        .demo-popup-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 18px;
+          background: rgba(10, 20, 35, 0.72);
+        }
+
+        .demo-popup {
+          position: relative;
+          width: min(520px, 100%);
+          max-height: 90vh;
+          overflow-y: auto;
+          background: #fff;
+          border-radius: 16px;
+          box-shadow: 0 18px 55px rgba(0,0,0,.28);
+        }
+
+        .demo-popup-close {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          z-index: 2;
+          width: 36px;
+          height: 36px;
+          border: 0;
+          border-radius: 50%;
+          background: rgba(0,0,0,.72);
+          color: #fff;
+          font-size: 24px;
+          line-height: 1;
+          cursor: pointer;
+        }
+
+        .demo-popup-image {
+          display: block;
+          width: 100%;
+          max-height: 230px;
+          object-fit: cover;
+        }
+
+        .demo-popup-content {
+          padding: 22px;
+        }
+
+        .demo-popup-content h2 {
+          margin: 8px 0 12px;
+          color: #123c70;
+          font-size: 23px;
+        }
+
+        .demo-popup-content p {
+          color: #52647a;
+          line-height: 1.7;
+          white-space: pre-line;
+        }
+
+        .demo-popup-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 18px;
+        }
+
+        .demo-popup-actions a {
+          display: inline-block;
+          padding: 11px 17px;
+          border-radius: 7px;
+          background: #0756a5;
+          color: #fff;
+          text-decoration: none;
+          font-weight: 700;
+        }
+
+        .demo-popup-actions .demo-popup-join {
+          background: #168044;
         }
 
         @media(max-width: 600px) {
@@ -455,7 +604,7 @@ function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Register for Free Demo →
+                      Contact Us →
                     </a>
 
                   </div>
@@ -465,9 +614,9 @@ function Home() {
           )}
 
           <p className="demo-subtitle" style={{ marginTop: "25px" }}>
-            Choose your interested course and register for a free demo.
+            Choose a demo class and contact us for more information.
             <br />
-            మీకు నచ్చిన కోర్సును ఎంచుకొని ఉచిత Demo కోసం Registration చేయండి.
+            మీకు నచ్చిన Demo Class వివరాల కోసం Contact Us ద్వారా సంప్రదించండి.
           </p>
 
         </div>

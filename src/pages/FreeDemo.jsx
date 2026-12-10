@@ -231,10 +231,10 @@ export default function FreeDemo() {
 
           <p className="dynamic-demo-intro">
             Check the available courses, demo dates and timings.
-            Register for the course you are interested in.
+            Contact us if you are interested in a demo class.
             <br />
             అందుబాటులో ఉన్న కోర్సులు, డెమో తేదీలు మరియు సమయాలను
-            చూసి మీకు నచ్చిన కోర్సుకు రిజిస్టర్ చేసుకోండి.
+            చూసి మీకు ఆసక్తి ఉన్న కోర్సు గురించి Contact Us ద్వారా మమ్మల్ని సంప్రదించండి.
           </p>
 
           {loading ? (
@@ -366,9 +366,9 @@ export default function FreeDemo() {
           </p>
 
           <p>
-            2. Register through our registration form.
+            2. Click Contact Us to enquire about the demo class.
             <br />
-            Registration Form ద్వారా నమోదు చేసుకోండి.
+            డెమో క్లాస్ వివరాల కోసం Contact Us పై క్లిక్ చేయండి.
           </p>
 
           <p>
@@ -389,7 +389,7 @@ export default function FreeDemo() {
             rel="noopener noreferrer"
             className="demo-join-button"
           >
-            Register for Free Demo →
+            Contact Us →
           </a>
         </section>
 
@@ -400,9 +400,9 @@ export default function FreeDemo() {
           <h3>ఉచిత డెమో క్లాస్ అవకాశాన్ని వదులుకోకండి!</h3>
 
           <p>
-            Register now and explore the course before joining.
+            Contact us to know more about the demo class and course.
             <br />
-            కోర్సులో చేరే ముందు ఉచిత డెమో కోసం నమోదు చేసుకోండి.
+            డెమో క్లాస్ మరియు కోర్సు వివరాల కోసం మమ్మల్ని సంప్రదించండి.
           </p>
 
           <a
@@ -411,7 +411,7 @@ export default function FreeDemo() {
             rel="noopener noreferrer"
             className="demo-contact-button"
           >
-            Student Registration / విద్యార్థుల నమోదు →
+            Contact Us / సంప్రదించండి →
           </a>
         </section>
 
@@ -419,3 +419,4 @@ export default function FreeDemo() {
     </main>
   );
 }
+
