@@ -1,0 +1,215 @@
+
+/* FULL PAGE BACKGROUND */
+
+.cattle-page {
+  min-height: 100vh;
+  padding: 55px 6%;
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(255, 255, 255, 0.72)
+    ),
+    url("/images/cattleinsurance.png");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* HERO SECTION */
+
+.cattle-hero {
+  min-height: 480px;
+  max-width: 1250px;
+  margin: 0 auto 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.cattle-content {
+  width: 58%;
+  padding: 35px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 12px 35px rgba(30, 70, 40, 0.12);
+}
+
+.cattle-tag {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: #e0f5e7;
+  color: #087b3d;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cattle-content h1 {
+  margin: 20px 0;
+  color: #087b3d;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.cattle-content p {
+  color: #394b40;
+  font-size: 19px;
+  line-height: 1.8;
+  font-weight: 500;
+  max-width: 650px;
+}
+
+/* HIDE OLD IMAGE ELEMENT
+   Background image is used instead */
+
+.cattle-image {
+  display: none;
+}
+
+/* BUTTON */
+
+.cattle-button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 15px 27px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #079447, #0b6b38);
+  color: white;
+  font-size: 16px;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 110, 55, 0.22);
+  transition: 0.3s ease;
+}
+
+.cattle-button:hover {
+  background: linear-gradient(135deg, #f0a500, #e47b00);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* DETAILS SECTION */
+
+.cattle-details {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 38px 42px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.cattle-details h2 {
+  margin: 25px 0 15px;
+  color: #087b3d;
+  font-size: 29px;
+  font-weight: 800;
+  border-left: 5px solid #efa900;
+  padding-left: 13px;
+}
+
+.cattle-details p {
+  color: #34443a;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.cattle-details ul {
+  padding-left: 25px;
+}
+
+.cattle-details li {
+  color: #34443a;
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 9px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .cattle-page {
+    padding: 25px 15px;
+    background-position: 65% center;
+    background-attachment: scroll;
+  }
+
+  .cattle-hero {
+    min-height: 420px;
+  }
+
+  .cattle-content {
+    width: 100%;
+    padding: 25px 20px;
+  }
+
+  .cattle-content h1 {
+    font-size: 38px;
+  }
+
+  .cattle-content p {
+    font-size: 16px;
+  }
+
+  .cattle-details {
+    padding: 25px 20px;
+  }
+
+  .cattle-details h2 {
+    font-size: 23px;
+  }
+
+  .cattle-details p,
+  .cattle-details li {
+    font-size: 15px;
+  }
+}
+
+.cattle-image {
+  display: block;
+  width: 42%;
+  max-width: 480px;
+  flex-shrink: 0;
+}
+
+.cattle-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 50, 30, 0.18);
+}
+
+/* Mobile view */
+
+@media (max-width: 768px) {
+  .cattle-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cattle-content {
+    width: 100%;
+  }
+
+  .cattle-image {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .cattle-image img {
+    max-height: none;
+  }
+}
+

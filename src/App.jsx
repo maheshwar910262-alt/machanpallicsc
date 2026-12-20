@@ -9,27 +9,28 @@ import ServiceInfo from "./pages/ServiceInfo";
 import VoterPage from "./pages/VoterPage";
 import DemoPopup from "./components/DemoPopup";
 import "./App.css";
-
+import Courses from "./pages/Courses";
+import CourseDetails from "./pages/CourseDetails";
 import studentsImage from "./assets/logocsc.png";
 import FreeDemo from "./pages/FreeDemo";
 import freeDemoImage from "./assets/free-demo-class.png";
 import studentUpdatesImage from "./assets/student-updates.jpg";
-
+import NIOS from "./pages/NIOS";
 import About from "./pages/About";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 import VillageServices from "./pages/VillageServices";
 import BloodDonation from "./pages/BloodDonation";
-import Blogs from "./pages/Blogs";
-import BlogDetails from "./pages/BlogDetails";
+
+
 import PVCBooking from "./pages/PVCBooking";
 import AllServices from "./pages/AllServices";
 import DynamicServiceDetails from "./pages/DynamicServiceDetails";
 import BookingForm from "./pages/BookingForm";
 import Contact from "./pages/Contact";
-
-
+import CattleInsurance from "./pages/CattleInsurance";
+import HomePage from "./pages/Home";
 const services = [
   {
     title: "PAN Card",
@@ -376,7 +377,7 @@ function App() {
 
       <Routes>
 
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomePage />} />
 
         <Route path="/pan" element={<PanService />} />
 
@@ -389,12 +390,16 @@ function App() {
           path="/all-services"
           element={<AllServices />}
         />
-
+<Route
+  path="/cattle-insurance"
+  element={<CattleInsurance />}
+/>
         <Route
           path="/services/:id"
           element={<DynamicServiceDetails />}
         />
-
+<Route path="/courses" element={<Courses />} />
+<Route path="/courses/:courseId" element={<CourseDetails />} />
         <Route
           path="/student-updates"
           element={<StudentServices />}
@@ -416,15 +421,7 @@ function App() {
           element={<BloodDonation />}
         />
 
-        <Route
-          path="/blogs"
-          element={<Blogs />}
-        />
-
-        <Route
-          path="/blogs/:slug"
-          element={<BlogDetails />}
-        />
+       <Route path="/nios-admission" element={<NIOS />} />
 
         <Route
           path="/pvc-booking"

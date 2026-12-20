@@ -1,0 +1,731 @@
+
+/* =========================================
+   KMR CSC - HOMEPAGE COMPLETE CSS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.kmr-home {
+  width: 100%;
+  overflow: hidden;
+  color: #26364b;
+}
+
+.kmr-section {
+  width: 100%;
+  padding: 55px 6%;
+}
+
+.kmr-section h2 {
+  color: #123b80;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.kmr-hero {
+  width: 100%;
+  min-height: 460px;
+  padding: 55px 6%;
+  display: flex;
+  align-items: center;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.93),
+      rgba(255, 255, 255, 0.78)
+    ),
+    url("/images/cscbacground.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.kmr-hero-inner {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.kmr-hero-copy h1 {
+  color: #123b80;
+  font-size: clamp(28px, 3.5vw, 43px);
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.kmr-hero-copy p {
+  color: #293b52;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.kmr-btn {
+  display: inline-block;
+  background: #0755a5;
+  color: white;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.kmr-btn:hover {
+  background: #e47718;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Hero image slider */
+
+.kmr-hero-slider {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e8edf4;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.kmr-hero-slider img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kmr-hero-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.kmr-hero-dots button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.kmr-hero-dots button.active {
+  background: #0755bd;
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* =========================================
+   CSC SERVICES FULL BACKGROUND
+========================================= */
+
+.csc-services-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 65px 6%;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.88) 60%,
+      rgba(255, 255, 255, 0.78) 100%
+    ),
+    url("/images/csc-estore-bg.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Decorative side image effect */
+
+.csc-services-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 32%;
+  height: 100%;
+
+  background-image: url("/images/csc-estore-bg.jpg");
+  background-size: cover;
+  background-position: right center;
+
+  opacity: 0.10;
+  pointer-events: none;
+}
+
+.csc-services-section h2 {
+  color: #123b80;
+  text-align: center;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.csc-services-intro {
+  max-width: 850px;
+  margin: 0 auto 30px;
+  text-align: center;
+  color: #34445a;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Search box */
+
+.csc-search {
+  max-width: 550px;
+  margin: 25px auto 35px;
+}
+
+.csc-search input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #cbd8e8;
+  border-radius: 9px;
+  background: white;
+  color: #26364b;
+  font-size: 15px;
+  outline: none;
+}
+
+.csc-search input:focus {
+  border-color: #0755a5;
+  box-shadow: 0 0 0 3px rgba(7, 85, 165, 0.12);
+}
+
+/* Category */
+
+.csc-category {
+  width: 100%;
+  margin: 25px 0;
+  padding: 24px;
+
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #dce6f3;
+  border-radius: 15px;
+
+  box-shadow: 0 5px 20px rgba(20, 55, 100, 0.09);
+  transition: 0.25s;
+}
+
+.csc-category:hover {
+  box-shadow: 0 10px 25px rgba(20, 55, 100, 0.14);
+}
+
+.csc-category h3 {
+  color: #174b91;
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5edf7;
+}
+
+/* Common grid */
+
+.kmr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Individual service */
+
+.csc-service-item {
+  display: block;
+  padding: 17px;
+  background: #f5f8fc;
+  border: 1px solid #e1e9f3;
+  border-radius: 10px;
+  color: #293b52;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.csc-service-item:hover {
+  background: #edf5ff;
+  border-color: #9bbce4;
+  transform: translateY(-3px);
+}
+
+.csc-service-item h4 {
+  color: #174b91;
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+.csc-service-item p {
+  color: #435166;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.csc-service-link {
+  cursor: pointer;
+}
+
+.service-link {
+  display: inline-block;
+  color: #0755a5;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.csc-service-item a {
+  color: #0755a5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.csc-service-item a:hover {
+  text-decoration: underline;
+}
+
+/* Important note */
+
+.csc-service-note {
+  margin-top: 30px;
+  padding: 20px 22px;
+
+  background: #fff8e9;
+  border-left: 5px solid #e99a25;
+  border-radius: 10px;
+
+  color: #493b25;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   COMMON STATUS AND CARDS
+========================================= */
+
+.kmr-status {
+  text-align: center;
+  padding: 25px;
+  color: #52647a;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.kmr-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e0e8f2;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(20, 55, 100, 0.07);
+}
+
+.kmr-notice h3 {
+  color: #174b91;
+  margin-bottom: 12px;
+}
+
+.kmr-notice p {
+  color: #46566b;
+  line-height: 1.8;
+}
+
+/* =========================================
+   DEMO CLASSES
+========================================= */
+
+.demo-section {
+  width: 100%;
+  padding: 60px 6%;
+  background: #f2f7fd;
+}
+
+.demo-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.demo-badge {
+  display: inline-block;
+  padding: 7px 15px;
+  background: #e4f1ff;
+  color: #0755a5;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.demo-heading {
+  text-align: center;
+  color: #123b80;
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 18px 0;
+}
+
+.demo-subtitle {
+  max-width: 850px;
+  margin: 15px auto;
+  text-align: center;
+  color: #435166;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.demo-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #dce6f3;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(20, 55, 100, 0.09);
+}
+
+.demo-banner {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.demo-content {
+  padding: 22px;
+}
+
+.demo-content h3 {
+  color: #123b80;
+  font-size: 20px;
+  margin: 14px 0;
+}
+
+.demo-content p {
+  color: #435166;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.demo-meta {
+  margin: 12px 0;
+  color: #34445a;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.demo-description {
+  margin: 12px 0;
+}
+
+.demo-language {
+  color: #13733d !important;
+  font-weight: 700;
+}
+
+.demo-register {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 18px;
+  background: #0755a5;
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.demo-register:hover {
+  background: #e47718;
+  color: white;
+}
+
+/* =========================================
+   STUDY & VILLAGE UPDATES
+========================================= */
+
+.village-update-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e0e8f2;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(20, 55, 100, 0.07);
+}
+
+.village-update-image {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.village-update-content {
+  padding: 20px;
+}
+
+.update-category {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #e8f2ff;
+  color: #0755a5;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.village-update-content h3 {
+  margin: 12px 0;
+  color: #123b80;
+}
+
+.village-update-content p {
+  color: #435166;
+  line-height: 1.8;
+}
+
+.village-update-content small {
+  display: block;
+  margin-top: 12px;
+  color: #778397;
+}
+
+/* =========================================
+   ADVERTISEMENTS
+========================================= */
+
+.advertisement-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e0e8f2;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(20, 55, 100, 0.07);
+}
+
+.advertisement-image {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.advertisement-content {
+  padding: 20px;
+}
+
+.advertisement-content h3 {
+  color: #123b80;
+  margin-bottom: 10px;
+}
+
+.advertisement-content p {
+  color: #435166;
+  line-height: 1.8;
+}
+
+.advertisement-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #0755a5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.advertisement-link:hover {
+  color: #e47718;
+  text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .kmr-hero-inner {
+    gap: 25px;
+  }
+
+  .kmr-hero-slider {
+    height: 280px;
+  }
+
+  .kmr-section,
+  .csc-services-section,
+  .demo-section {
+    padding: 45px 4%;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .kmr-hero {
+    padding: 35px 16px;
+    min-height: auto;
+  }
+
+  .kmr-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .kmr-hero-copy h1 {
+    font-size: 29px;
+  }
+
+  .kmr-hero-copy p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .kmr-hero-slider {
+    height: 240px;
+  }
+
+  .kmr-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .csc-services-section {
+    padding: 35px 15px;
+    background-position: center;
+  }
+
+  .csc-services-section::before {
+    width: 100%;
+    opacity: 0.05;
+  }
+
+  .csc-category {
+    padding: 17px;
+  }
+
+  .csc-category h3 {
+    font-size: 19px;
+  }
+
+  .csc-service-item {
+    padding: 15px;
+  }
+
+  .csc-service-note {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .demo-section {
+    padding: 40px 15px;
+  }
+
+  .demo-banner,
+  .advertisement-image,
+  .village-update-image {
+    height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kmr-hero-copy h1 {
+    font-size: 25px;
+  }
+
+  .kmr-hero-slider {
+    height: 210px;
+  }
+
+  .kmr-section h2,
+  .csc-services-section h2 {
+    font-size: 24px;
+  }
+
+  .csc-services-intro {
+    font-size: 14px;
+  }
+
+  .demo-content {
+    padding: 16px;
+  }
+
+  .demo-register {
+    margin-right: 5px;
+    margin-left: 0 !important;
+    margin-bottom: 8px;
+  }
+}
+/* Demo Class Video */
+.demo-video-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #f4f8ff;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.demo-video-heading h2 {
+  color: #123b70;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.demo-video-heading p {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.demo-video-wrapper {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.demo-video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .demo-video-section {
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .demo-video-heading h2 {
+    font-size: 21px;
+  }
+}

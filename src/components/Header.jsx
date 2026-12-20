@@ -21,6 +21,7 @@ function Header() {
         <Link to="/blogs">Blogs</Link>
         <a href="/#updates">Updates</a>
         <Link to="/contact">Contact</Link>
+        <Link to="/courses">Courses & Jobs</Link>
       </nav>
     </header>
   );
