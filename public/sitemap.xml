@@ -1,78 +1,66 @@
-
-<?xml version="1.0" encoding="UTF-8"?>
+$content = @'
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://machanpallicsc.site/</loc>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://machanpallicsc.site/about</loc>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://machanpallicsc.site/pan</loc>
-  </url>
-  <url>
-    <loc>https://machanpallicsc.site/students</loc>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://machanpallicsc.site/voter</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://machanpallicsc.site/abha</loc>
+    <loc>https://machanpallicsc.site/nios-admission</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://machanpallicsc.site/all-services</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://machanpallicsc.site/student-updates</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://machanpallicsc.site/courses</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://machanpallicsc.site/village-services</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://machanpallicsc.site/blood-donation</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://machanpallicsc.site/pvc-booking</loc>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://machanpallicsc.site/free-demo</loc>
-  </url>
-</urlset>
-
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://machanpallicsc.site/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://machanpallicsc.site/about</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <url>
-    <loc>https://machanpallicsc.site/all-services</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://machanpallicsc.site/pan</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://machanpallicsc.site/students</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://machanpallicsc.site/village-services</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://machanpallicsc.site/blogs</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
   <url>
     <loc>https://machanpallicsc.site/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
-
+  <url>
+    <loc>https://machanpallicsc.site/cattle-insurance</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
+'@
+
+[System.IO.File]::WriteAllText(
+  "$PWD\public\sitemap.xml",
+  $content,
+  [System.Text.UTF8Encoding]::new($false)
+)
