@@ -1,4 +1,3 @@
-$content = @'
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://machanpallicsc.site/</loc>
@@ -57,10 +56,3 @@ $content = @'
     <priority>0.8</priority>
   </url>
 </urlset>
-'@
-
-[System.IO.File]::WriteAllText(
-  "$PWD\public\sitemap.xml",
-  $content,
-  [System.Text.UTF8Encoding]::new($false)
-)
