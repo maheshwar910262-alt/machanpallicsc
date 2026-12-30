@@ -19,11 +19,12 @@ import NIOS from "./pages/NIOS";
 import About from "./pages/About";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-
+import SEO from "./components/SEO";
 import VillageServices from "./pages/VillageServices";
 import BloodDonation from "./pages/BloodDonation";
-
-
+import Reviews from "./pages/Reviews";
+import DigitalMarketing from "./pages/DigitalMarketing";
+import EShramDetails from "./pages/EShramDetails";
 import PVCBooking from "./pages/PVCBooking";
 import AllServices from "./pages/AllServices";
 import DynamicServiceDetails from "./pages/DynamicServiceDetails";
@@ -374,7 +375,7 @@ function App() {
     <div className="website">
 
       <Header />
-
+  <SEO />
       <Routes>
 
         <Route path="/" element={<HomePage />} />
@@ -399,12 +400,14 @@ function App() {
           element={<DynamicServiceDetails />}
         />
 <Route path="/courses" element={<Courses />} />
-<Route path="/courses/:courseId" element={<CourseDetails />} />
-        <Route
-          path="/student-updates"
-          element={<StudentServices />}
-        />
 
+<Route
+  path="/courses/digital-marketing"
+  element={<DigitalMarketing />}
+/>
+
+<Route path="/courses/:courseId" element={<CourseDetails />} />
+<Route path="/e-shram" element={<EShramDetails />} />
         <Route
           path="/apply/:id"
           element={<BookingForm />}
@@ -432,7 +435,7 @@ function App() {
           path="/voter"
           element={<VoterPage />}
         />
-
+<Route path="/reviews" element={<Reviews />} />
         <Route
           path="/contact"
           element={<Contact />}

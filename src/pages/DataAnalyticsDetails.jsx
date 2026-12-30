@@ -537,6 +537,73 @@ export default function DataAnalyticsDetails() {
         </div>
       </section>
 
+      {/* SOCIAL MEDIA LINKS */}
+
+      <section className="da-social-section">
+        <span className="da-tag">CONNECT WITH US</span>
+
+        <h2>Follow Vinay Tech on Social Media</h2>
+
+        <p>
+          Follow us for Data Analytics updates, course information,
+          learning videos, technology tips and new opportunities.
+        </p>
+
+        <div className="da-social-links">
+          <a
+            href="https://www.youtube.com/@vinaytechhouse4466"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="da-social-link youtube"
+            aria-label="Vinay Tech on YouTube"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+            </svg>
+            <span>YouTube</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/dataanalytics_vinaytech/?hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="da-social-link instagram"
+            aria-label="Vinay Tech on Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6ZM17.5 5.7a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href="https://www.facebook.com/vinaytechhouse"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="da-social-link facebook"
+            aria-label="Vinay Tech on Facebook"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 22v-8.9h3l.5-3.5h-3.5V7.4c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.5H6.5v3.5h3.2V22h3.8Z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/company/vinay-tech-house/home/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="da-social-link linkedin"
+            aria-label="Vinay Tech on LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.1 0H13v1.6h.1A4 4 0 0 1 16.7 8.7c3.9 0 4.6 2.5 4.6 5.8V21h-3.8v-5.8c0-1.4 0-3.3-2-3.3s-2.3 1.5-2.3 3.2V21H9.4V9Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </section>
+
       {/* LOCATION INFORMATION */}
 
       <section className="da-section da-seo">

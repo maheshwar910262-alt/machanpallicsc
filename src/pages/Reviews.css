@@ -1,0 +1,393 @@
+
+.reviews-page {
+  color: #172033;
+  background: #f7f9fc;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 50px;
+}
+
+.reviews-page * {
+  box-sizing: border-box;
+}
+
+.reviews-hero {
+  padding: 85px 22px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(120deg, #102b50, #174d83 60%, #176b86);
+}
+
+.reviews-hero-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.reviews-eyebrow,
+.reviews-section-label {
+  display: inline-block;
+  color: #e09b35;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.reviews-hero h1 {
+  margin: 15px 0;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+}
+
+.reviews-hero p {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  color: #e5edf8;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.reviews-hero-button,
+.google-review-button {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.reviews-hero-button {
+  color: #17385d;
+  background: #fff;
+}
+
+.reviews-hero-button:hover,
+.google-review-button:hover {
+  transform: translateY(-2px);
+}
+
+.reviews-intro,
+.mnb-tools-section,
+.whatsapp-share-heading {
+  max-width: 850px;
+  margin: 55px auto 28px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.reviews-intro h2,
+.mnb-tools-section h2,
+.whatsapp-share-heading h2 {
+  margin: 10px 0;
+  color: #142b49;
+  font-size: clamp(25px, 4vw, 34px);
+}
+
+.reviews-intro p,
+.mnb-intro,
+.whatsapp-share-heading p {
+  color: #647084;
+  line-height: 1.8;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: 30px auto 55px;
+  padding: 0 20px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 27px;
+  background: #fff;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(25, 48, 79, 0.05);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-number {
+  color: #d28a28;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.review-category {
+  padding: 7px 10px;
+  color: #20527c;
+  background: #edf5fc;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.review-card h3 {
+  margin: 20px 0 10px;
+  color: #17385d;
+  font-size: 22px;
+}
+
+.review-description {
+  flex: 1;
+  color: #667386;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.review-audience {
+  color: #8a5a18;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.google-review-button {
+  align-self: flex-start;
+  margin-top: 12px;
+  color: #fff;
+  background: #174e80;
+  font-size: 13px;
+}
+
+.review-guidelines {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 1060px;
+  margin: 0 auto 65px;
+  padding: 28px;
+  background: #edf5fc;
+  border: 1px solid #dceaf7;
+  border-radius: 14px;
+}
+
+.guideline-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: #fff;
+  background: #24734e;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.review-guidelines h2 {
+  margin: 5px 0 12px;
+  color: #17385d;
+  font-size: 21px;
+}
+
+.review-guidelines ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #526174;
+  line-height: 1.9;
+}
+
+.mnb-tools-section {
+  max-width: 1100px;
+}
+
+.mnb-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.mnb-tool-card {
+  padding: 27px;
+  background: #fff;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+}
+
+.mnb-tool-icon {
+  font-size: 30px;
+}
+
+.mnb-tool-card h3 {
+  color: #17385d;
+  font-size: 21px;
+}
+
+.mnb-tool-card p {
+  min-height: 70px;
+  color: #667386;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mnb-tool-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #17618f;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mnb-tool-card a:hover {
+  text-decoration: underline;
+}
+
+.whatsapp-share-section {
+  max-width: 760px;
+  margin: 70px auto;
+  padding: 35px 25px;
+  background: #fff;
+  border: 1px solid #e3e9f1;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(25, 48, 79, 0.06);
+}
+
+.whatsapp-share-heading {
+  margin: 0 auto 25px;
+}
+
+.whatsapp-share-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.whatsapp-share-form label {
+  margin-top: 8px;
+  color: #263b55;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mobile-input-wrap {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #cfd8e4;
+  border-radius: 8px;
+}
+
+.mobile-input-wrap span {
+  padding: 13px;
+  color: #40546c;
+  background: #f0f4f8;
+  font-weight: 700;
+}
+
+.mobile-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+
+.whatsapp-share-form input,
+.whatsapp-share-form select,
+.whatsapp-share-form textarea {
+  width: 100%;
+  padding: 13px;
+  color: #24354b;
+  background: #fff;
+  border: 1px solid #cfd8e4;
+  border-radius: 8px;
+  font: inherit;
+  outline: none;
+}
+
+.mobile-input-wrap input {
+  border: 0;
+  border-radius: 0;
+}
+
+.whatsapp-share-form input:focus,
+.whatsapp-share-form select:focus,
+.whatsapp-share-form textarea:focus {
+  border-color: #2475a8;
+  box-shadow: 0 0 0 3px rgba(36, 117, 168, 0.1);
+}
+
+.whatsapp-share-form small {
+  color: #788496;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.whatsapp-share-button {
+  margin-top: 12px;
+  padding: 15px;
+  color: #fff;
+  background: #16864b;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.whatsapp-share-button:hover {
+  background: #106d3c;
+}
+
+.reviews-bottom-note {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 20px;
+  text-align: center;
+  background: #edf5fc;
+  border-radius: 14px;
+}
+
+.reviews-bottom-note h2 {
+  color: #17385d;
+}
+
+.reviews-bottom-note p {
+  color: #647084;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .reviews-hero {
+    padding: 60px 18px;
+  }
+
+  .reviews-grid,
+  .mnb-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-grid {
+    padding: 0 14px;
+  }
+
+  .review-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .review-guidelines {
+    margin: 0 14px 50px;
+    padding: 20px;
+  }
+
+  .whatsapp-share-section {
+    margin: 50px 14px;
+    padding: 25px 18px;
+  }
+
+  .mnb-tool-card p {
+    min-height: auto;
+  }
+}
